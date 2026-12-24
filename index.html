@@ -1,0 +1,568 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<base target="_top">
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Anshika &amp; Dhruva · 15–16 Feb 2027 · Fort Dadhikar</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@500;700&family=Cormorant+Garamond:ital,wght@0,500;0,600;0,700;1,500&family=Great+Vibes&family=Tiro+Devanagari+Hindi&family=Yatra+One&display=swap" rel="stylesheet">
+<script>var CDN='https://cdn.jsdelivr.net/gh/dhruvagupta-ind/anshika-dhruva-wedding@main/';
+window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forEach(function(k){IMG[k]=CDN+'img/'+k+'.webp'});</script>
+<style>
+
+  :root { --maroon:#6E1631; --deep:#3A0A18; --gold:#C9962B; --gold2:#E9C46A; --ivory:#FFF6E9; --paper:#FBF1E1; --rose:#B0102A; --ink:#3B1A14; --muted:#7A5A48; --pink:#C2185B; --mari:#E59A1C; }
+  * { box-sizing:border-box; margin:0; padding:0; }
+  html { scroll-behavior:smooth; scroll-padding-top:12px; }
+  body { font-family:'Cormorant Garamond', Georgia, serif; font-size:19px; color:var(--ink); background:var(--paper); line-height:1.45; padding-bottom:84px; -webkit-font-smoothing:antialiased; }
+  body::before { content:''; position:fixed; inset:0; pointer-events:none; opacity:.35; background-image:radial-gradient(rgba(201,150,43,.18) 1px, transparent 1px); background-size:18px 18px; z-index:0; }
+  main { position:relative; z-index:1; max-width:560px; margin:0 auto; }
+  .caps { font-family:'Cinzel', serif; letter-spacing:.12em; text-transform:uppercase; }
+  .script { font-family:'Great Vibes', cursive; font-weight:400; }
+  .deva { font-family:'Tiro Devanagari Hindi', serif; }
+  /* hero */
+  .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; color:var(--ivory); overflow:hidden; padding:24px 20px 46px; }
+  .hero .bg { position:absolute; inset:0; background-size:cover; background-position:center 30%; animation:kb 22s ease-in-out infinite alternate; }
+  @keyframes kb { from { transform:scale(1.02); } to { transform:scale(1.14) translateY(-2%); } }
+  .hero::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, rgba(58,10,24,.15) 0%, rgba(58,10,24,.05) 35%, rgba(58,10,24,.82) 72%, rgba(58,10,24,.96) 100%); }
+  .hero > *:not(.bg) { position:relative; z-index:2; }
+  .mantra { position:absolute !important; top:max(18px, env(safe-area-inset-top)); left:0; right:0; font-size:20px; color:var(--gold2); text-shadow:0 1px 6px rgba(0,0,0,.6); }
+  .logo { width:min(58vw, 250px); filter:drop-shadow(0 8px 24px rgba(0,0,0,.45)); margin-bottom:6px; animation:rise 1.2s ease-out both; }
+  .hero h1 { font-size:clamp(54px, 15vw, 78px); line-height:1; color:var(--gold2); text-shadow:0 2px 14px rgba(0,0,0,.5); animation:rise 1.2s .2s ease-out both; }
+  .hero .when { font-size:15px; margin-top:10px; color:var(--ivory); animation:rise 1.2s .35s ease-out both; }
+  .hero .where { font-size:19px; font-style:italic; color:#F6D9B8; animation:rise 1.2s .45s ease-out both; }
+  @keyframes rise { from { opacity:0; transform:translateY(18px); } to { opacity:1; transform:none; } }
+  .count { display:flex; gap:10px; margin-top:18px; animation:rise 1.2s .55s ease-out both; }
+  .count div { background:rgba(255,246,233,.12); border:1px solid rgba(233,196,106,.6); border-radius:12px; padding:8px 10px; min-width:64px; backdrop-filter:blur(4px); }
+  .count b { display:block; font-family:'Cinzel', serif; font-size:24px; color:var(--gold2); }
+  .count span { font-size:11px; letter-spacing:.14em; text-transform:uppercase; font-family:'Cinzel', serif; }
+  .scrollhint { margin-top:18px; font-size:13px; opacity:.8; animation:bob 1.8s infinite; }
+  @keyframes bob { 50% { transform:translateY(6px); } }
+  /* sections */
+  section { padding:44px 18px 8px; }
+  .sec-h { text-align:center; margin-bottom:20px; }
+  .sec-h .k { font-size:13px; color:var(--rose); }
+  .sec-h h2 { font-family:'Great Vibes', cursive; font-weight:400; font-size:52px; line-height:1.05; color:var(--maroon); }
+  .orn { display:flex; align-items:center; justify-content:center; gap:10px; margin:6px auto 0; color:var(--gold); }
+  .orn::before, .orn::after { content:''; height:1px; width:70px; background:linear-gradient(90deg, transparent, var(--gold)); }
+  .orn::after { transform:scaleX(-1); }
+  .orn i { width:9px; height:9px; background:var(--pink); transform:rotate(45deg); box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--gold); }
+  .card { background:#FFFBF4; border:1px solid rgba(201,150,43,.55); border-radius:20px; box-shadow:0 10px 30px rgba(110,22,49,.10); overflow:hidden; margin-bottom:18px; position:relative; }
+  .card .pad { padding:18px 18px 20px; }
+  .card::after { content:''; position:absolute; inset:6px; border:1px solid rgba(201,150,43,.28); border-radius:15px; pointer-events:none; }
+  .lead { text-align:center; font-size:20px; color:var(--muted); padding:0 6px; }
+  .banner { margin:14px 18px 0; background:linear-gradient(90deg, var(--maroon), #8E1E4F); color:var(--ivory); border-radius:14px; padding:10px 14px; font-size:17px; display:flex; gap:10px; align-items:flex-start; }
+  .banner b { color:var(--gold2); font-family:'Cinzel', serif; font-size:12px; letter-spacing:.12em; white-space:nowrap; padding-top:3px; }
+  /* events */
+  .ev-art { height:150px; background-size:cover; background-position:center; position:relative; }
+  .ev-art::after { content:''; position:absolute; inset:0; background:linear-gradient(180deg, transparent 40%, #FFFBF4 100%); }
+  .ev .tag { color:var(--pink); font-style:italic; font-size:19px; }
+  .ev h3 { font-family:'Great Vibes', cursive; font-weight:400; font-size:48px; line-height:1; color:var(--maroon); margin:2px 0 6px; }
+  .meta { display:grid; grid-template-columns:22px 1fr; gap:4px 8px; font-size:18px; font-weight:600; }
+  .meta .ic { color:var(--gold); text-align:center; }
+  .dress { margin-top:12px; padding:10px 12px; background:var(--paper); border-radius:12px; }
+  .dress .caps { font-size:11px; color:var(--rose); }
+  .dress .name { font-weight:700; font-size:19px; }
+  .sw { display:flex; gap:6px; margin:6px 0 4px; }
+  .sw i { width:26px; height:26px; border-radius:50%; border:2px solid #fff; box-shadow:0 0 0 1px rgba(0,0,0,.12); }
+  .dress p { font-size:16px; color:var(--muted); }
+  .btns { display:flex; flex-wrap:wrap; gap:8px; margin-top:14px; }
+  .btn { display:inline-flex; align-items:center; justify-content:center; gap:6px; border:0; border-radius:999px; padding:11px 16px; font:600 16px 'Cormorant Garamond', serif; text-decoration:none; cursor:pointer; background:var(--maroon); color:var(--ivory); min-height:44px; }
+  .btn.ghost { background:transparent; color:var(--maroon); border:1.5px solid var(--maroon); }
+  .btn.gold { background:linear-gradient(180deg, #E9C46A, #C9962B); color:var(--deep); }
+  .btn.full { width:100%; }
+  .badge { display:inline-block; font-family:'Cinzel', serif; font-size:11px; letter-spacing:.12em; padding:3px 9px; border-radius:999px; background:#F3E4C4; color:var(--maroon); }
+  /* forms */
+  label { display:block; font-size:15px; font-weight:700; color:var(--maroon); margin:12px 0 4px; }
+  input, select, textarea { width:100%; font:500 18px 'Cormorant Garamond', serif; color:var(--ink); background:#fff; border:1.5px solid rgba(201,150,43,.6); border-radius:12px; padding:11px 12px; min-height:46px; }
+  textarea { min-height:90px; resize:vertical; }
+  input:focus, select:focus, textarea:focus { outline:2px solid var(--gold2); border-color:var(--gold); }
+  .row2 { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .seg { display:flex; gap:6px; flex-wrap:wrap; }
+  .seg input { display:none; }
+  .seg label { margin:0; font-weight:600; font-size:16px; color:var(--ink); border:1.5px solid rgba(201,150,43,.6); border-radius:999px; padding:8px 14px; background:#fff; cursor:pointer; }
+  .seg input:checked + label { background:var(--maroon); color:var(--ivory); border-color:var(--maroon); }
+  .evrow { display:flex; justify-content:space-between; align-items:center; gap:8px; padding:10px 0; border-bottom:1px dashed rgba(201,150,43,.5); }
+  .evrow .seg { flex-wrap:nowrap; flex:none; }
+  .evrow .t { font-weight:700; font-size:18px; }
+  .evrow .d { font-size:14px; color:var(--muted); }
+  .ok { display:none; text-align:center; padding:22px 10px; }
+  .ok .script { font-size:46px; color:var(--maroon); }
+  .err { color:var(--rose); font-weight:700; font-size:16px; margin-top:8px; min-height:1em; }
+  /* stay */
+  .stay-h { display:flex; gap:12px; align-items:center; }
+  .stay-h .ic { width:48px; height:48px; border-radius:14px; background:var(--maroon); color:var(--gold2); display:grid; place-items:center; font-size:24px; flex:none; }
+  .kv { display:grid; grid-template-columns:auto 1fr; gap:4px 12px; margin-top:12px; font-size:18px; }
+  .kv dt { color:var(--muted); }
+  .kv dd { font-weight:700; }
+  .hotel-li { display:flex; justify-content:space-between; align-items:center; gap:10px; padding:12px 0; border-bottom:1px dashed rgba(201,150,43,.5); }
+  .hotel-li:last-child { border:0; }
+  .hotel-li b { font-size:18px; }
+  .hotel-li small { display:block; color:var(--muted); font-size:15px; }
+  /* venue */
+  .venue-art { height:240px; background-size:cover; background-position:center; }
+  /* gallery */
+  .gal { display:grid; grid-template-columns:1fr 1fr; gap:8px; }
+  .gal img { width:100%; aspect-ratio:3/4; object-fit:cover; border-radius:14px; border:1px solid rgba(201,150,43,.5); display:block; }
+  .gal img.wide { grid-column:1 / -1; aspect-ratio:16/9; }
+  /* wishes */
+  .wishes { display:flex; flex-direction:column; gap:10px; margin-top:16px; max-height:520px; overflow:auto; padding-right:4px; }
+  .wish { background:#FFFBF4; border:1px solid rgba(201,150,43,.45); border-left:4px solid var(--pink); border-radius:12px; padding:10px 12px; }
+  .wish p { font-size:18px; }
+  .wish b { font-family:'Cinzel', serif; font-size:12px; letter-spacing:.1em; color:var(--maroon); }
+  /* faq */
+  details { border-bottom:1px dashed rgba(201,150,43,.6); padding:12px 2px; }
+  summary { font-weight:700; font-size:19px; cursor:pointer; list-style:none; display:flex; justify-content:space-between; gap:10px; color:var(--maroon); }
+  summary::after { content:'+'; color:var(--gold); font-size:24px; line-height:1; }
+  details[open] summary::after { content:'–'; }
+  details p { margin-top:6px; color:var(--ink); }
+  /* contacts */
+  .ct { display:flex; justify-content:space-between; align-items:center; padding:12px 0; border-bottom:1px dashed rgba(201,150,43,.5); }
+  .ct:last-child { border:0; }
+  .ct small { display:block; color:var(--muted); font-size:14px; font-family:'Cinzel', serif; letter-spacing:.08em; }
+  .ct b { font-size:19px; }
+  footer { text-align:center; padding:40px 20px 30px; color:var(--maroon); }
+  footer .script { font-size:44px; }
+  /* nav */
+  nav { position:fixed; left:0; right:0; bottom:0; z-index:50; background:rgba(58,10,24,.97); backdrop-filter:blur(8px); border-top:1px solid rgba(233,196,106,.5); padding:6px 4px calc(6px + env(safe-area-inset-bottom)); display:flex; justify-content:space-around; }
+  nav a { flex:1; text-align:center; color:#E8CFB0; text-decoration:none; font-family:'Cinzel', serif; font-size:10px; letter-spacing:.08em; padding:4px 0; border-radius:10px; }
+  nav a span { display:block; font-size:20px; line-height:1.2; }
+  nav a.on { color:var(--gold2); background:rgba(233,196,106,.12); }
+  .reveal { opacity:0; transform:translateY(22px); transition:opacity .7s ease, transform .7s ease; }
+  .reveal.in { opacity:1; transform:none; }
+  .petal { position:fixed; top:-30px; z-index:40; pointer-events:none; width:14px; height:9px; border-radius:60% 40% 60% 40%; opacity:.85; animation:fall linear forwards; }
+  @keyframes fall { to { transform:translate(var(--dx), 110vh) rotate(540deg); } }
+  .loading { text-align:center; padding:30px; color:var(--muted); font-style:italic; }
+  @media (prefers-reduced-motion: reduce) { .hero .bg, .scrollhint { animation:none; } .reveal { opacity:1; transform:none; } }
+
+  html[lang=hi] body, html[lang=hi] input, html[lang=hi] textarea, html[lang=hi] select, html[lang=hi] .btn { font-family:'Tiro Devanagari Hindi', serif; }
+  html[lang=hi] .caps { font-family:'Tiro Devanagari Hindi', serif; letter-spacing:0; text-transform:none; }
+  html[lang=hi] .sec-h h2, html[lang=hi] .ev h3 { font-family:'Yatra One', 'Tiro Devanagari Hindi', serif; font-size:38px; line-height:1.2; }
+  html[lang=hi] nav a { font-family:'Tiro Devanagari Hindi', serif; font-size:12px; letter-spacing:0; }
+  .topbar { position:fixed; top:0; left:0; right:0; z-index:60; display:flex; justify-content:flex-end; gap:8px; padding:max(10px, env(safe-area-inset-top)) 12px 0; pointer-events:none; max-width:560px; margin:0 auto; }
+  .tb { pointer-events:auto; border:1px solid rgba(233,196,106,.7); background:rgba(58,10,24,.72); color:#F6D9B8; backdrop-filter:blur(6px); border-radius:999px; padding:6px 12px; font:600 14px 'Cinzel', serif; cursor:pointer; min-height:34px; }
+  .tb b { opacity:.45; font-weight:600; } .tb b.on { opacity:1; color:var(--gold2); }
+  .mantra { top:max(52px, calc(env(safe-area-inset-top) + 44px)) !important; }
+  .count div { min-width:58px; }
+  /* entry gate */
+  .gate { position:fixed; inset:0; z-index:80; display:flex; align-items:flex-end; justify-content:center; background:rgba(30,6,14,.55); backdrop-filter:blur(3px); }
+  .gate.hide { display:none; }
+  .gate .sheet { width:100%; max-width:560px; background:var(--paper); border-radius:26px 26px 0 0; padding:22px 20px calc(22px + env(safe-area-inset-bottom)); box-shadow:0 -10px 40px rgba(0,0,0,.35); animation:up .6s ease-out both; position:relative; max-height:92svh; overflow:auto; }
+  .gate .sheet::before { content:''; position:absolute; inset:8px; border:1px solid rgba(201,150,43,.4); border-radius:20px 20px 0 0; pointer-events:none; }
+  @keyframes up { from { transform:translateY(100%); } to { transform:none; } }
+  .gate img { width:84px; display:block; margin:0 auto 4px; }
+  .gate h2 { font-family:'Great Vibes', cursive; font-weight:400; font-size:44px; color:var(--maroon); text-align:center; line-height:1.05; }
+  html[lang=hi] .gate h2 { font-family:'Yatra One', serif; font-size:32px; }
+  .gate p.sub { text-align:center; color:var(--muted); font-size:17px; }
+  /* invitation text card */
+  .invite { text-align:center; padding:26px 18px 22px; background:radial-gradient(circle at 50% 0%, #FFF6E9 0%, #FBEBD2 100%); }
+  .invite .ganesh { width:58px; opacity:.9; }
+  .invite .fam { font-size:17px; color:var(--muted); margin-top:6px; }
+  .invite .nm { font-family:'Great Vibes', cursive; font-size:50px; color:var(--maroon); line-height:1.05; margin:6px 0; }
+  .invite .std { font-family:'Cinzel', serif; letter-spacing:.2em; color:var(--rose); font-size:15px; }
+  html[lang=hi] .invite .std { font-family:'Yatra One', serif; letter-spacing:0; font-size:22px; }
+  .invite .dt { font-size:24px; font-weight:700; color:var(--ink); margin-top:4px; }
+  .invite .vn { font-size:19px; font-style:italic; color:var(--maroon); }
+  .invite .rg { margin-top:12px; font-size:17px; }
+  .invite .tag { margin-top:10px; color:var(--pink); font-size:19px; }
+  /* counters */
+  .stats { display:grid; grid-template-columns:1fr 1fr; gap:10px; }
+  .stat { background:#FFFBF4; border:1px solid rgba(201,150,43,.55); border-radius:16px; text-align:center; padding:14px 6px; }
+  .stat b { display:block; font-family:'Cinzel', serif; font-size:32px; color:var(--maroon); line-height:1.1; }
+  .stat span { font-size:15px; color:var(--muted); }
+  /* story */
+  .tl { position:relative; padding-left:28px; }
+  .tl::before { content:''; position:absolute; left:9px; top:8px; bottom:8px; width:2px; background:linear-gradient(var(--gold), var(--pink)); }
+  .tli { position:relative; margin-bottom:16px; }
+  .tli::before { content:''; position:absolute; left:-24px; top:8px; width:12px; height:12px; transform:rotate(45deg); background:var(--pink); box-shadow:0 0 0 3px var(--paper), 0 0 0 4px var(--gold); }
+  .tli .when { font-family:'Cinzel', serif; font-size:12px; letter-spacing:.12em; color:var(--rose); }
+  .tli h3 { font-size:23px; color:var(--maroon); line-height:1.15; }
+  .love { text-align:center; }
+  .love .who { font-family:'Great Vibes', cursive; font-size:40px; color:var(--maroon); line-height:1; }
+  .love p { font-style:italic; font-size:19px; }
+  /* members */
+  .mem { border:1px dashed rgba(201,150,43,.7); border-radius:14px; padding:10px 12px 12px; margin-top:10px; background:#FFFDF8; }
+  .mem .mh { font-family:'Cinzel', serif; font-size:12px; letter-spacing:.12em; color:var(--rose); }
+  html[lang=hi] .mem .mh { font-family:'Tiro Devanagari Hindi', serif; letter-spacing:0; font-size:15px; }
+  .mem input[type=file] { font-size:15px; padding:8px; }
+  input[type=file]::file-selector-button { border:0; border-radius:999px; padding:7px 12px; margin-right:8px; background:var(--maroon); color:var(--ivory); font:600 14px 'Cormorant Garamond', serif; cursor:pointer; }
+  .stepper { display:flex; align-items:center; gap:12px; }
+  .stepper button { width:44px; height:44px; border-radius:50%; border:1.5px solid var(--maroon); background:#fff; color:var(--maroon); font-size:24px; cursor:pointer; }
+  .stepper b { font-family:'Cinzel', serif; font-size:26px; min-width:30px; text-align:center; color:var(--maroon); }
+  .consent { display:flex; gap:10px; align-items:flex-start; font-size:16px; font-weight:500; color:var(--ink); margin-top:12px; }
+  .consent input { width:22px; min-height:22px; height:22px; margin-top:3px; flex:none; }
+  .prog { height:6px; border-radius:6px; background:#F3E4C4; overflow:hidden; margin-top:10px; display:none; }
+  .prog i { display:block; height:100%; width:0; background:linear-gradient(90deg, var(--gold), var(--pink)); transition:width .3s; }
+  /* fort */
+  .car { display:flex; gap:10px; overflow-x:auto; scroll-snap-type:x mandatory; padding-bottom:8px; scrollbar-width:none; }
+  .car::-webkit-scrollbar { display:none; }
+  .car img { flex:0 0 84%; height:280px; object-fit:cover; border-radius:16px; border:1px solid rgba(201,150,43,.5); scroll-snap-align:center; background:#F3E4C4; }
+  .facts { display:flex; flex-wrap:wrap; gap:6px; justify-content:center; margin-top:12px; }
+  .wish iframe, .wish video { width:100%; aspect-ratio:9/16; max-height:420px; border:0; border-radius:10px; margin-top:8px; background:#000; }
+  .lb { position:fixed; inset:0; z-index:90; background:rgba(20,4,10,.92); display:none; align-items:center; justify-content:center; padding:16px; }
+  .lb.on { display:flex; } .lb img { max-width:100%; max-height:100%; border-radius:10px; }
+  .hidden { display:none !important; }
+</style>
+</head>
+<body>
+<div class="topbar">
+  <button class="tb" id="langBtn" type="button"><b data-l="en">EN</b> | <b data-l="hi">हिं</b></button>
+  <button class="tb" id="musicBtn" type="button">♪ <span id="musicLbl">On</span></button>
+</div>
+
+<!-- Entry: who is visiting -->
+<div class="gate" id="gate">
+  <div class="sheet">
+    <img id="gateLogo" alt="">
+    <h2 data-i="gateT">Welcome</h2>
+    <p class="sub" data-i="gateSub">Please tell us who is visiting, so we can welcome you properly.</p>
+    <label data-i="yourName">Your name</label><input id="gName" autocomplete="name" maxlength="80">
+    <label data-i="phone">Mobile number</label><input id="gPhone" type="tel" inputmode="tel" maxlength="16" placeholder="98765 43210">
+    <label data-i="youAre">You are from</label>
+    <div class="seg" id="gSide">
+      <input type="radio" name="gside" id="g1" value="Anshika's side"><label for="g1" data-i="sideB">Anshika's side</label>
+      <input type="radio" name="gside" id="g2" value="Dhruva's side"><label for="g2" data-i="sideG">Dhruva's side</label>
+      <input type="radio" name="gside" id="g3" value="Friends"><label for="g3" data-i="sideF">Friends</label>
+    </div>
+    <div class="err" id="gErr"></div>
+    <button class="btn gold full" id="gGo" type="button" style="margin-top:6px" data-i="enter">Enter</button>
+    <p class="sub" style="font-size:14px;margin-top:8px" data-i="privacy">Used only for the wedding. Never shared.</p>
+  </div>
+</div>
+
+<main>
+  <header class="hero" id="home">
+    <div class="bg" id="heroBg"></div>
+    <div class="mantra deva">॥ श्री गणेशाय नमः ॥</div>
+    <img class="logo" id="logo" alt="Anshika and Dhruva">
+    <h1 class="script">Anshika &amp; Dhruva</h1>
+    <div class="when caps" data-i="heroWhen">15 &amp; 16 February 2027</div>
+    <div class="where" data-i="heroWhere">Fort Dadhikar · Alwar, Rajasthan</div>
+    <div class="count" id="count"></div>
+    <div class="scrollhint" data-i="scroll">⌄ scroll</div>
+  </header>
+
+  <div id="banner"></div>
+
+  <section id="welcome">
+    <div class="sec-h reveal"><div class="k caps" data-i="namaste">Namaste</div><h2 id="hello">You're invited</h2><div class="orn"><i></i></div></div>
+    <div class="card reveal"><div class="invite">
+      <img class="ganesh" id="invGanesh" alt="">
+      <div class="fam" data-i="invFam">Together with their families</div>
+      <div class="nm">Anshika &amp; Dhruva</div>
+      <div class="std" data-i="invStd">SAVE THE DATE</div>
+      <div class="dt" data-i="invDt">15 &amp; 16 February 2027</div>
+      <div class="vn" data-i="invVn">Fort Dadhikar, Alwar, Rajasthan</div>
+      <div class="rg"><span data-i="invRg">Warm regards,</span> <b data-i="invRg2">Shalini &amp; Dinesh</b></div>
+      <div class="tag deva">#DhruvaFoundHisअंश</div>
+      <div class="btns" style="justify-content:center"><a class="btn gold" href="#rsvp" data-i="rsvpNow">RSVP now</a><a class="btn ghost" href="#events" data-i="seeEvents">See the events</a></div>
+    </div></div>
+    <div class="stats">
+      <div class="stat reveal"><b data-count="1100" data-suffix="+">0</b><span data-i="st1">years of Fort Dadhikar</span></div>
+      <div class="stat reveal"><b data-count="4">0</b><span data-i="st2">celebrations</span></div>
+      <div class="stat reveal"><b data-count="2">0</b><span data-i="st3">families, one home</span></div>
+      <div class="stat reveal"><b id="stDays" data-count="0">0</b><span data-i="st4">days to go</span></div>
+    </div>
+  </section>
+
+  <section id="story">
+    <div class="sec-h reveal"><div class="k caps" data-i="storyK">How it began</div><h2 data-i="storyT">Our Story</h2><div class="orn"><i></i></div></div>
+    <div class="tl" id="tl"></div>
+    <div id="love"></div>
+  </section>
+
+  <section id="events">
+    <div class="sec-h reveal"><div class="k caps" data-i="evK">The celebrations</div><h2 data-i="evT">Events</h2><div class="orn"><i></i></div></div>
+    <div id="eventList"><div class="loading">…</div></div>
+  </section>
+
+  <section id="rsvp">
+    <div class="sec-h reveal"><div class="k caps" data-i="rsK">Kindly reply</div><h2>RSVP</h2><div class="orn"><i></i></div></div>
+    <div class="card reveal"><div class="pad">
+      <div id="rsvpForm">
+        <p style="font-size:17px;color:var(--muted)" id="rsFor"></p>
+        <label data-i="join">Will you join us?</label>
+        <div id="rsvpEvents"></div>
+        <label data-i="howMany">How many members from your family are coming (including you)?</label>
+        <div class="stepper"><button type="button" id="mMinus">−</button><b id="mCount">1</b><button type="button" id="mPlus">+</button></div>
+        <p style="font-size:16px;color:var(--muted);margin-top:8px" data-i="aaWhy">For hotel check-in, please add each member's name and upload their Aadhaar card (front and back, photo or PDF).</p>
+        <div id="members"></div>
+        <label data-i="food">Food preference</label>
+        <select id="food"><option value="Vegetarian" data-i="fVeg">Vegetarian</option><option value="Jain" data-i="fJain">Jain</option><option value="No onion / garlic" data-i="fNoOG">No onion / garlic</option></select>
+        <label data-i="note">A note for the couple (optional)</label>
+        <textarea id="rsNote" maxlength="500"></textarea>
+        <label class="consent"><input type="checkbox" id="consent"><span data-i="consent">I agree to share these Aadhaar copies only for hotel check-in. The family keeps them in a private folder and deletes them after the wedding.</span></label>
+        <div class="prog" id="prog"><i></i></div>
+        <div class="err" id="rsvpErr"></div>
+        <button class="btn gold full" type="button" id="rsvpGo" data-i="sendRsvp">Send RSVP</button>
+      </div>
+      <div class="ok" id="rsvpOk"><div class="script" data-i="thanks">Thank you!</div><p data-i="rsThanks">Your RSVP and Aadhaar details are saved. We will share your room details soon.</p><div class="btns" style="justify-content:center"><button class="btn ghost" type="button" id="rsAgain" data-i="update">Update RSVP</button></div></div>
+    </div></div>
+  </section>
+
+  <section id="stay">
+    <div class="sec-h reveal"><div class="k caps" data-i="stK">Where you'll rest</div><h2 data-i="stT">Your Stay</h2><div class="orn"><i></i></div></div>
+    <div class="card reveal"><div class="pad"><div class="stay-h"><div class="ic">⌂</div><div id="stayTxt"></div></div></div></div>
+  </section>
+
+  <section id="travel">
+    <div class="sec-h reveal"><div class="k caps" data-i="trK">Getting there</div><h2 data-i="trT">The Venue</h2><div class="orn"><i></i></div></div>
+    <div class="card reveal"><div class="venue-art" id="venueArt"></div><div class="pad">
+      <h3 class="script" style="font-size:44px;color:var(--maroon);font-weight:400" data-i="fortName">Fort Dadhikar</h3>
+      <p data-i="fortAddr">Dadhikar, Alwar, Rajasthan</p>
+      <ul style="margin:10px 0 0 18px;font-size:17px">
+        <li data-i="tr1">By road from Delhi: about 3.5–4 hours (via NH48 / Alwar)</li>
+        <li data-i="tr2">Nearest railway station: Alwar Junction</li>
+        <li data-i="tr3">Airports: Jaipur and Delhi (about 3–4 hours by road)</li>
+        <li data-i="tr4">Please arrive on 15 Feb between 10 AM and 2:30 PM. Haldi starts at 11:30 sharp.</li>
+      </ul>
+      <div class="btns"><a class="btn" id="venueMap" target="_blank" rel="noopener" data-i="openMaps">Open in Maps</a></div>
+    </div></div>
+    <div class="card reveal"><div class="pad">
+      <div class="caps" style="font-size:12px;color:var(--rose)" data-i="tpK">Share your travel plan</div>
+      <p style="font-size:17px;color:var(--muted)" data-i="tpSub">So we can welcome you on time.</p>
+      <div id="travelForm">
+        <div class="row2"><div><label data-i="aDate">Arrival date</label><select id="tDate"><option>14 Feb 2027</option><option selected>15 Feb 2027</option><option>16 Feb 2027</option></select></div><div><label data-i="aTime">Arrival time</label><input id="tTime" type="time"></div></div>
+        <label data-i="by">Coming by</label>
+        <div class="seg" id="tMode"><input type="radio" name="tm" id="m1" value="Own car" checked><label for="m1" data-i="car">Own car</label><input type="radio" name="tm" id="m2" value="Train"><label for="m2" data-i="train">Train</label><input type="radio" name="tm" id="m3" value="Flight"><label for="m3" data-i="flight">Flight</label><input type="radio" name="tm" id="m4" value="Bus / taxi"><label for="m4" data-i="taxi">Bus / taxi</label></div>
+        <label data-i="pick">Need a pickup?</label>
+        <div class="seg" id="tPick"><input type="radio" name="tp" id="p1" value="Yes"><label for="p1" data-i="yesPl">Yes please</label><input type="radio" name="tp" id="p2" value="No" checked><label for="p2" data-i="noTh">No, thanks</label></div>
+        <label data-i="tNotes">Train / flight number or notes</label><input id="tNotes" maxlength="200">
+        <div class="err" id="travelErr"></div>
+        <button class="btn gold full" type="button" id="travelGo" style="margin-top:12px" data-i="saveTravel">Save travel details</button>
+      </div>
+      <div class="ok" id="travelOk"><div class="script" data-i="noted">Noted!</div><p data-i="ready">We'll be ready for you.</p></div>
+    </div></div>
+  </section>
+
+  <section id="fort">
+    <div class="sec-h reveal"><div class="k caps" data-i="ftK">Eleven centuries old</div><h2 data-i="ftT">Fort Dadhikar</h2><div class="orn"><i></i></div></div>
+    <div class="car reveal" id="fortCar"></div>
+    <div class="card reveal"><div class="pad">
+      <p data-i="ftText"></p>
+      <div class="facts"><span class="badge" data-i="f1">9th–10th century</span><span class="badge" data-i="f2">Aravalli hills</span><span class="badge" data-i="f3">Rajput architecture</span><span class="badge" data-i="f4">Restored heritage fort</span></div>
+    </div></div>
+  </section>
+
+  <section id="gallery">
+    <div class="sec-h reveal"><div class="k caps" data-i="glK">Moments</div><h2 data-i="glT">Gallery</h2><div class="orn"><i></i></div></div>
+    <div class="gal reveal" id="gal"></div>
+  </section>
+
+  <section id="wishes">
+    <div class="sec-h reveal"><div class="k caps" data-i="wsK">Blessings only</div><h2 data-i="wsT">Wishes</h2><div class="orn"><i></i></div></div>
+    <p class="lead reveal" data-i="gift">Your presence and blessings are all we ask for. No gifts, please.</p>
+    <div class="card reveal" style="margin-top:14px"><div class="pad">
+      <label data-i="wsL">Your wish for Anshika &amp; Dhruva</label><textarea id="wsText" maxlength="600"></textarea>
+      <label data-i="wsV">Add a video wish (optional, up to 1 minute)</label><input type="file" id="wsVideo" accept="video/*">
+      <div class="err" id="wishErr"></div>
+      <button class="btn full" type="button" id="wishGo" style="margin-top:12px" data-i="wsSend">Send blessing</button>
+    </div></div>
+    <div class="wishes" id="wishList"></div>
+  </section>
+
+  <section id="faq">
+    <div class="sec-h reveal"><div class="k caps" data-i="fqK">Good to know</div><h2 data-i="fqT">FAQ</h2><div class="orn"><i></i></div></div>
+    <div class="card reveal"><div class="pad" id="faqList"></div></div>
+    <div class="card reveal"><div class="pad"><div class="caps" style="font-size:12px;color:var(--rose)" data-i="ctK">Need help? Call the family</div><div id="contactList"></div></div></div>
+  </section>
+
+  <footer>
+    <img id="ftGanesh" alt="" style="width:60px;opacity:.85">
+    <div class="script" data-i="ft1">With love and warm regards,</div>
+    <div class="caps" style="font-size:16px;margin-top:4px" data-i="ft2">Shalini &amp; Dinesh · All Gupta Family</div>
+    <div class="deva" style="margin-top:14px;color:var(--rose);font-size:20px">#DhruvaFoundHisअंश</div>
+    <div class="btns" style="justify-content:center;margin-top:16px"><button class="btn ghost" type="button" id="notYou" data-i="notYou">Not you? Change name</button></div>
+  </footer>
+</main>
+
+<nav id="nav">
+  <a href="#home" class="on"><span>✦</span><em data-i="nHome">Home</em></a>
+  <a href="#events"><span>❀</span><em data-i="nEvents">Events</em></a>
+  <a href="#rsvp"><span>✉</span><em data-i="nRsvp">RSVP</em></a>
+  <a href="#travel"><span>➚</span><em data-i="nVenue">Venue</em></a>
+  <a href="#wishes"><span>♡</span><em data-i="nWish">Wishes</em></a>
+</nav>
+<div class="lb" id="lb"><img alt=""></div>
+
+<script>
+var T = {
+en:{gateT:"Welcome",gateSub:"Please tell us who is visiting, so we can welcome you properly.",yourName:"Your name",phone:"Mobile number",youAre:"You are from",sideB:"Anshika's side",sideG:"Dhruva's side",sideF:"Friends",enter:"Enter",privacy:"Used only for the wedding. Never shared.",
+heroWhen:"15 & 16 February 2027",heroWhere:"Fort Dadhikar · Alwar, Rajasthan",scroll:"⌄ scroll",namaste:"Namaste",hello:"Namaste, {n}",invited:"You're invited",
+invFam:"Together with their families",invStd:"SAVE THE DATE",invDt:"15 & 16 February 2027",invVn:"Fort Dadhikar, Alwar, Rajasthan",invRg:"Warm regards,",invRg2:"Shalini & Dinesh",rsvpNow:"RSVP now",seeEvents:"See the events",
+st1:"years of Fort Dadhikar",st2:"celebrations",st3:"families, one home",st4:"days to go",storyK:"How it began",storyT:"Our Story",loveD:"What Dhruva loves about Anshika",loveA:"What Anshika loves about Dhruva",
+evK:"The celebrations",evT:"Events",dress:"Dress code",cal:"＋ Calendar",dirs:"Directions",
+rsK:"Kindly reply",rsFor:"Replying as {n}",join:"Will you join us?",joining:"Joining",cant:"Can't",howMany:"How many members from your family are coming (including you)?",aaWhy:"For hotel check-in, please add each member's name and upload their Aadhaar card (front and back, photo or PDF).",
+member:"Member {n}",mName:"Full name (as on Aadhaar)",mFile:"Aadhaar card",food:"Food preference",fVeg:"Vegetarian",fJain:"Jain",fNoOG:"No onion / garlic",note:"A note for the couple (optional)",
+consent:"I agree to share these Aadhaar copies only for hotel check-in. The family keeps them in a private folder and deletes them after the wedding.",sendRsvp:"Send RSVP",thanks:"Thank you!",rsThanks:"Your RSVP and Aadhaar details are saved. We will share your room details soon.",update:"Update RSVP",
+eNames:"Please enter the name of every member.",eFiles:"Please upload the Aadhaar card of every member.",eConsent:"Please tick the consent box.",eBig:"Each file must be under 5 MB.",uploading:"Uploading… please keep this page open",saving:"Saving…",
+stK:"Where you'll rest",stT:"Your Stay",stNone:"Your room at Fort Dadhikar is arranged by the family. Send your RSVP with Aadhaar and we will share the details here.",stDone:"Aadhaar received ✓ Your room details will appear here soon.",
+trK:"Getting there",trT:"The Venue",fortName:"Fort Dadhikar",fortAddr:"Dadhikar, Alwar, Rajasthan",tr1:"By road from Delhi: about 3.5–4 hours (via NH48 / Alwar)",tr2:"Nearest railway station: Alwar Junction",tr3:"Airports: Jaipur and Delhi (about 3–4 hours by road)",tr4:"Please arrive on 15 Feb between 10 AM and 2:30 PM. Haldi starts at 11:30 sharp.",openMaps:"Open in Maps",
+tpK:"Share your travel plan",tpSub:"So we can welcome you on time.",aDate:"Arrival date",aTime:"Arrival time",by:"Coming by",car:"Own car",train:"Train",flight:"Flight",taxi:"Bus / taxi",pick:"Need a pickup?",yesPl:"Yes please",noTh:"No, thanks",tNotes:"Train / flight number or notes",saveTravel:"Save travel details",noted:"Noted!",ready:"We'll be ready for you.",
+ftK:"Eleven centuries old",ftT:"Fort Dadhikar",ftText:"Fort Dadhikar stands on a hill in the Aravallis near Alwar, Rajasthan. Its story goes back more than 1,100 years, to the 9th–10th century, when King Chand of the Chand Rajput clan made his dera (residence) here. Its stone ramparts, jharokhas and courtyards have watched over the valley for centuries. Lovingly restored, the fort now opens its gates to celebrations like ours.",f1:"9th–10th century",f2:"Aravalli hills",f3:"Rajput architecture",f4:"Restored heritage fort",
+glK:"Moments",glT:"Gallery",wsK:"Blessings only",wsT:"Wishes",gift:"Your presence and blessings are all we ask for. No gifts, please.",wsL:"Your wish for Anshika & Dhruva",wsV:"Add a video wish (optional, up to 1 minute)",wsSend:"Send blessing",wsNeed:"Write a wish or add a video.",wsBig:"Video must be under 25 MB (about 1 minute).",wsFirst:"Be the first to leave a wish ♡",
+fqK:"Good to know",fqT:"FAQ",ctK:"Need help? Call the family",call:"Call",ft1:"With love and warm regards,",ft2:"Shalini & Dinesh · All Gupta Family",notYou:"Not you? Change name",
+nHome:"Home",nEvents:"Events",nRsvp:"RSVP",nVenue:"Venue",nWish:"Wishes",days:"days",hours:"hours",mins:"mins",secs:"secs",married:"Just married",on:"On",off:"Off",eName:"Please enter your name.",ePhone:"Please enter a 10-digit mobile number.",oops:"Something went wrong. Please try again."},
+hi:{gateT:"स्वागत है",gateSub:"कृपया बताएँ कि आप कौन हैं, ताकि हम आपका उचित स्वागत कर सकें।",yourName:"आपका नाम",phone:"मोबाइल नंबर",youAre:"आप किस ओर से हैं",sideB:"अंशिका की ओर से",sideG:"ध्रुव की ओर से",sideF:"मित्र",enter:"प्रवेश करें",privacy:"यह जानकारी केवल विवाह हेतु है। किसी से साझा नहीं की जाएगी।",
+heroWhen:"15 एवं 16 फ़रवरी 2027",heroWhere:"दधिकर किला · अलवर, राजस्थान",scroll:"⌄ नीचे देखें",namaste:"नमस्ते",hello:"नमस्ते, {n} जी",invited:"आप सादर आमंत्रित हैं",
+invFam:"अपने परिवारों के आशीर्वाद सहित",invStd:"तिथि सुरक्षित रखें",invDt:"15 एवं 16 फ़रवरी 2027",invVn:"दधिकर किला, अलवर, राजस्थान",invRg:"सादर,",invRg2:"शालिनी एवं दिनेश",rsvpNow:"उपस्थिति की सूचना दें",seeEvents:"समारोह देखें",
+st1:"वर्ष पुराना दधिकर किला",st2:"उत्सव",st3:"परिवार, एक घर",st4:"दिन शेष",storyK:"कैसे शुरू हुआ",storyT:"हमारी कहानी",loveD:"ध्रुव को अंशिका में क्या प्रिय है",loveA:"अंशिका को ध्रुव में क्या प्रिय है",
+evK:"उत्सव",evT:"समारोह",dress:"वेशभूषा",cal:"＋ कैलेंडर",dirs:"रास्ता देखें",
+rsK:"कृपया उत्तर दें",rsFor:"{n} की ओर से उत्तर",join:"क्या आप पधारेंगे?",joining:"हाँ, आऊँगा",cant:"नहीं",howMany:"आपके परिवार से कितने सदस्य आ रहे हैं (आप सहित)?",aaWhy:"होटल चेक-इन हेतु कृपया हर सदस्य का नाम लिखें और उनका आधार कार्ड (आगे और पीछे, फ़ोटो या पीडीएफ़) अपलोड करें।",
+member:"सदस्य {n}",mName:"पूरा नाम (आधार के अनुसार)",mFile:"आधार कार्ड",food:"भोजन की पसंद",fVeg:"शाकाहारी",fJain:"जैन",fNoOG:"बिना प्याज़-लहसुन",note:"नवदंपती के लिए संदेश (वैकल्पिक)",
+consent:"मैं ये आधार प्रतियाँ केवल होटल चेक-इन हेतु साझा करने की सहमति देता/देती हूँ। परिवार इन्हें निजी फ़ोल्डर में रखेगा और विवाह के बाद हटा देगा।",sendRsvp:"उत्तर भेजें",thanks:"धन्यवाद!",rsThanks:"आपका उत्तर और आधार विवरण सहेज लिया गया है। कमरे का विवरण शीघ्र भेजा जाएगा।",update:"उत्तर बदलें",
+eNames:"कृपया हर सदस्य का नाम लिखें।",eFiles:"कृपया हर सदस्य का आधार कार्ड अपलोड करें।",eConsent:"कृपया सहमति पर निशान लगाएँ।",eBig:"प्रत्येक फ़ाइल 5 एमबी से छोटी होनी चाहिए।",uploading:"अपलोड हो रहा है… कृपया यह पृष्ठ खुला रखें",saving:"सहेजा जा रहा है…",
+stK:"आपका विश्राम",stT:"आपका ठहराव",stNone:"दधिकर किले में आपके कमरे की व्यवस्था परिवार कर रहा है। आधार सहित उत्तर भेजें, विवरण यहाँ दिखेगा।",stDone:"आधार प्राप्त हुआ ✓ आपके कमरे का विवरण शीघ्र यहाँ दिखेगा।",
+trK:"कैसे पहुँचें",trT:"आयोजन स्थल",fortName:"दधिकर किला",fortAddr:"दधिकर, अलवर, राजस्थान",tr1:"दिल्ली से सड़क मार्ग: लगभग 3.5–4 घंटे (राष्ट्रीय राजमार्ग 48 / अलवर होकर)",tr2:"निकटतम रेलवे स्टेशन: अलवर जंक्शन",tr3:"हवाई अड्डे: जयपुर और दिल्ली (सड़क मार्ग से लगभग 3–4 घंटे)",tr4:"कृपया 15 फ़रवरी को सुबह 10 से दोपहर 2:30 के बीच पहुँचें। हल्दी ठीक 11:30 बजे आरंभ होगी।",openMaps:"मानचित्र में खोलें",
+tpK:"अपनी यात्रा की जानकारी दें",tpSub:"ताकि हम समय पर आपका स्वागत कर सकें।",aDate:"पहुँचने की तिथि",aTime:"पहुँचने का समय",by:"यात्रा का साधन",car:"अपनी गाड़ी",train:"रेलगाड़ी",flight:"हवाई जहाज़",taxi:"बस / टैक्सी",pick:"क्या आपको लेने आना है?",yesPl:"हाँ, कृपया",noTh:"नहीं, धन्यवाद",tNotes:"रेलगाड़ी / उड़ान संख्या या टिप्पणी",saveTravel:"यात्रा विवरण सहेजें",noted:"नोट कर लिया!",ready:"हम आपके स्वागत के लिए तैयार रहेंगे।",
+ftK:"ग्यारह शताब्दियों का इतिहास",ftT:"दधिकर किला",ftText:"दधिकर किला राजस्थान में अलवर के निकट अरावली की एक पहाड़ी पर स्थित है। इसका इतिहास 1,100 वर्षों से भी अधिक पुराना है — नौवीं-दसवीं शताब्दी में चंद वंश के राजपूत शासक राजा चंद ने यहाँ अपना डेरा बसाया था। पत्थर के परकोटे, झरोखे और आँगन सदियों से इस घाटी के साक्षी रहे हैं। सुंदरता से सँवारा गया यह किला अब हमारे जैसे उत्सवों के लिए अपने द्वार खोलता है।",f1:"नौवीं-दसवीं शताब्दी",f2:"अरावली पहाड़ियाँ",f3:"राजपूत स्थापत्य",f4:"पुनर्स्थापित धरोहर किला",
+glK:"यादगार पल",glT:"चित्र दीर्घा",wsK:"केवल आशीर्वाद",wsT:"शुभकामनाएँ",gift:"आपकी उपस्थिति और आशीर्वाद ही हमारे लिए सब कुछ है। कृपया उपहार न लाएँ।",wsL:"अंशिका एवं ध्रुव के लिए आपकी शुभकामना",wsV:"वीडियो शुभकामना जोड़ें (वैकल्पिक, अधिकतम एक मिनट)",wsSend:"आशीर्वाद भेजें",wsNeed:"शुभकामना लिखें या वीडियो जोड़ें।",wsBig:"वीडियो 25 एमबी (लगभग एक मिनट) से छोटा होना चाहिए।",wsFirst:"सबसे पहले आशीर्वाद दें ♡",
+fqK:"जानने योग्य बातें",fqT:"सामान्य प्रश्न",ctK:"सहायता चाहिए? परिवार से संपर्क करें",call:"कॉल करें",ft1:"स्नेह एवं सादर,",ft2:"शालिनी एवं दिनेश · समस्त गुप्ता परिवार",notYou:"आप नहीं हैं? नाम बदलें",
+nHome:"मुखपृष्ठ",nEvents:"समारोह",nRsvp:"उत्तर",nVenue:"स्थल",nWish:"शुभकामनाएँ",days:"दिन",hours:"घंटे",mins:"मिनट",secs:"सेकंड",married:"विवाह संपन्न",on:"चालू",off:"बंद",eName:"कृपया अपना नाम लिखें।",ePhone:"कृपया 10 अंकों का मोबाइल नंबर लिखें।",oops:"कुछ गड़बड़ हुई। कृपया पुनः प्रयास करें।"}};
+
+var LANG = (function(){ try { var s = localStorage.getItem('ad_lang'); if (s) return s; } catch(e){} var q = new URLSearchParams(location.search).get('lang'); if (q) return q; return /^hi/i.test(navigator.language||'') ? 'hi' : 'en'; })();
+var D = null, GUEST = null, STAY = null, MUSIC_ON = true;
+try { GUEST = JSON.parse(localStorage.getItem('ad_guest') || 'null'); MUSIC_ON = localStorage.getItem('ad_music') !== 'off'; } catch(e){}
+var $ = function (s, r) { return (r || document).querySelector(s); };
+var esc = function (s) { return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) { return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]; }); };
+function t(k, n) { var s = (T[LANG] && T[LANG][k]) || T.en[k] || k; return n != null ? s.replace('{n}', n) : s; }
+function L(o, k) { return (LANG === 'hi' && o[k + '_HI']) ? o[k + '_HI'] : (o[k + '_EN'] || ''); }
+function save(k, v) { try { localStorage.setItem(k, v); } catch(e){} }
+function first(n) { return String(n || '').trim().split(/\s+/)[0]; }
+var ART = { haldi: 'hero', tilak: 'palace', ring: 'night', wedding: 'peacock' };
+
+function api(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (res, rej) {
+  if (window.google && google.script && google.script.run) { var r = google.script.run.withSuccessHandler(res).withFailureHandler(function (e) { rej(e && e.message ? e.message : String(e)); }); r[fn].apply(r, a); }
+  else if (window.MOCK) setTimeout(function () { try { res(MOCK[fn].apply(null, a)); } catch (e) { rej(e.message); } }, 400);
+  else rej(t('oops')); }); }
+
+/* ---- language ---- */
+function applyLang() {
+  document.documentElement.lang = LANG;
+  document.querySelectorAll('[data-i]').forEach(function (el) { el.textContent = t(el.getAttribute('data-i')); });
+  document.querySelectorAll('#langBtn b').forEach(function (b) { b.classList.toggle('on', b.getAttribute('data-l') === LANG); });
+  $('#musicLbl').textContent = t(MUSIC_ON ? 'on' : 'off');
+  greet(); if (D) renderAll(); tick();
+}
+$('#langBtn').onclick = function () { LANG = LANG === 'en' ? 'hi' : 'en'; save('ad_lang', LANG); applyLang(); };
+
+/* ---- music: the reel's own track, starts after the first tap ---- */
+var AC = null, GAIN = null, SRC = null, MUSIC = null;
+function unlock() { try { if (!AC) { AC = new (window.AudioContext || window.webkitAudioContext)(); GAIN = AC.createGain(); GAIN.gain.value = 0; GAIN.connect(AC.destination); } AC.resume(); } catch (e) {} play(); }
+function play() { if (!AC || !MUSIC || SRC) return;
+  SRC = 1; AC.decodeAudioData(MUSIC.slice(0), function (buf) { SRC = AC.createBufferSource(); SRC.buffer = buf; SRC.loop = true; SRC.connect(GAIN); SRC.start(); fade(); }, function () { SRC = null; }); }
+function fade(z) { if (!GAIN) return; var n = AC.currentTime, v = (MUSIC_ON && !z) ? 0.7 : 0; GAIN.gain.cancelScheduledValues(n); GAIN.gain.setValueAtTime(GAIN.gain.value, n); GAIN.gain.linearRampToValueAtTime(v, n + 1); }
+$('#musicBtn').onclick = function () { MUSIC_ON = !MUSIC_ON; save('ad_music', MUSIC_ON ? 'on' : 'off'); $('#musicLbl').textContent = t(MUSIC_ON ? 'on' : 'off'); unlock(); fade(); };
+document.addEventListener('pointerdown', function once() { unlock(); document.removeEventListener('pointerdown', once); });
+
+/* ---- art ---- */
+$('#heroBg').style.backgroundImage = 'url(' + IMG.hero + ')';
+$('#logo').src = $('#gateLogo').src = IMG.logo;
+$('#invGanesh').src = $('#ftGanesh').src = IMG.ganesh;
+$('#venueArt').style.backgroundImage = 'url(' + IMG.night + ')';
+fetch(CDN + 'music.m4a').then(function (r) { return r.arrayBuffer(); }).then(function (b) { MUSIC = b; play(); }).catch(function () {});
+(function () { var a = []; for (var n = 1; n <= 9; n++) a.push(CDN + 'forts/' + n + '.webp'); a.splice(2, 0, IMG.night); a.splice(5, 0, IMG.palace); a.push(IMG.fortday); $('#fortCar').innerHTML = a.map(function (s) { return '<img loading="lazy" src="' + s + '" alt="Fort Dadhikar">'; }).join(''); })();
+
+/* ---- entry ---- */
+function openGate() { $('#gate').classList.remove('hide'); $('#gName').value = (GUEST && GUEST.name) || new URLSearchParams(location.search).get('n') || ''; $('#gPhone').value = (GUEST && GUEST.phone) || new URLSearchParams(location.search).get('p') || ''; }
+$('#gGo').onclick = function () { var n = $('#gName').value.trim(), p = $('#gPhone').value.replace(/\D/g, '').slice(-10), s = document.querySelector('input[name=gside]:checked');
+  if (!n) return $('#gErr').textContent = t('eName'); if (p.length < 10) return $('#gErr').textContent = t('ePhone');
+  GUEST = { name: n, phone: p, side: s ? s.value : '' }; save('ad_guest', JSON.stringify(GUEST)); $('#gate').classList.add('hide'); unlock(); greet(); petals(30); register(); };
+function register() { if (!GUEST) return; api('register', GUEST).then(function (r) { STAY = r; renderStay(); }).catch(function () {}); }
+function greet() { $('#hello').textContent = GUEST ? t('hello', first(GUEST.name)) : t('invited'); $('#rsFor').textContent = GUEST ? t('rsFor', GUEST.name) : ''; if (GUEST && !$('.mem input')) buildMembers(); }
+$('#notYou').onclick = function () { GUEST = null; STAY = null; save('ad_guest', 'null'); openGate(); window.scrollTo(0, 0); };
+
+/* ---- render ---- */
+function renderAll() { var S = D.settings || {};
+  var bn = LANG === 'hi' ? S.banner_hi : S.banner_en; $('#banner').innerHTML = bn ? '<div class="banner"><b>✦</b><span>' + esc(bn) + '</span></div>' : '';
+  $('#venueMap').href = S.fort_map || '#';
+  $('#tl').innerHTML = (D.story || []).map(function (r) { return '<div class="tli reveal"><div class="when">' + esc(L(r, 'Date')) + '</div><h3>' + esc(L(r, 'Title')) + '</h3><p>' + esc(L(r, 'Text')) + '</p></div>'; }).join('');
+  $('#love').innerHTML = (D.love || []).map(function (r) { var d = r.Who === 'dhruva'; return '<div class="card reveal love"><div class="pad"><div class="caps" style="font-size:12px;color:var(--rose)">' + t(d ? 'loveD' : 'loveA') + '</div><div class="who">' + (d ? 'Dhruva' : 'Anshika') + '</div><p>“' + esc(L(r, 'Text')) + '”</p></div></div>'; }).join('');
+  $('#eventList').innerHTML = D.events.map(function (e) { var pal = String(e.Palette || '').split(',').filter(Boolean), art = IMG[ART[e.Key]] || IMG.fortday;
+    return '<article class="card ev reveal"><div class="ev-art" style="background-image:url(' + art + ')"></div><div class="pad"><div class="tag">' + esc(L(e, 'Tag')) + '</div><h3>' + esc(L(e, 'Name')) + '</h3>' +
+      '<div class="meta"><span class="ic">◷</span><span>' + esc(L(e, 'Date')) + ' · ' + esc(L(e, 'Time')) + '</span><span class="ic">⌖</span><span>' + esc(L(e, 'Venue')) + '</span></div>' +
+      '<div class="dress"><div class="caps">' + t('dress') + '</div><div class="name">' + esc(L(e, 'Dress')) + '</div><div class="sw">' + pal.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</div><p>' + esc(L(e, 'Wear')) + '</p></div>' +
+      '<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="' + calLink(e) + '">' + t('cal') + '</a><a class="btn ghost" target="_blank" rel="noopener" href="' + esc(S.fort_map || '#') + '">' + t('dirs') + '</a></div></div></article>'; }).join('');
+  var prev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { prev[i.name] = i.value; });
+  $('#rsvpEvents').innerHTML = D.events.map(function (e) { return '<div class="evrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(L(e, 'Date')) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="seg">' +
+    ['Yes', 'No'].map(function (v) { var id = 'r_' + e.Key + v, on = (prev[e.Key] || 'Yes') === v; return '<input type="radio" name="' + e.Key + '" id="' + id + '" value="' + v + '"' + (on ? ' checked' : '') + '><label for="' + id + '">' + t(v === 'Yes' ? 'joining' : 'cant') + '</label>'; }).join('') + '</div></div>'; }).join('');
+  $('#gal').innerHTML = (D.gallery || []).length ? D.gallery.map(function (g, i) { return '<img loading="lazy" class="' + (i % 3 === 0 ? 'wide' : '') + '" src="' + drv(g.PhotoDriveId) + '" alt="">'; }).join('')
+    : ['hero', 'palace', 'night', 'peacock'].map(function (k, i) { return '<img loading="lazy" class="' + (i === 1 || i === 2 ? 'wide' : '') + '" src="' + IMG[k] + '" alt="">'; }).join('');
+  $('#faqList').innerHTML = (D.faq || []).map(function (f) { return '<details><summary>' + esc(L(f, 'Q')) + '</summary><p>' + esc(L(f, 'A')) + '</p></details>'; }).join('');
+  $('#contactList').innerHTML = (D.contacts || []).map(function (c) { var p = String(c.Phone).replace(/\D/g, ''); return '<div class="ct"><div><small>' + esc(L(c, 'Side')) + '</small><b>' + esc(L(c, 'Name')) + '</b></div><div class="btns" style="margin:0"><a class="btn ghost" href="tel:+' + p + '">' + t('call') + '</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + p + '">WhatsApp</a></div></div>'; }).join('');
+  renderWishes(D.wishes); renderStay(); relabelMembers(); observe(); }
+function drv(id) { id = String(id); return /^(https?:|data:)/.test(id) ? id : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1200'; }
+function calLink(e) { var a = new Date(e.ISO), b = new Date(a.getTime() + 3 * 36e5), f = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
+  return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.Name_EN + ' · Anshika & Dhruva') + '&dates=' + f(a) + '/' + f(b) + '&location=' + encodeURIComponent('Fort Dadhikar, Alwar'); }
+function renderStay() { var s = STAY && STAY.stay;
+  $('#stayTxt').innerHTML = s ? '<div class="caps" style="font-size:12px;color:var(--rose)">✓</div><div style="font-size:22px;font-weight:700;line-height:1.15">' + esc(LANG === 'hi' && s.hi ? s.hi : s.en) + '</div><p style="color:var(--muted);font-size:17px">' + esc(LANG === 'hi' && s.noteHi ? s.noteHi : (s.noteEn || '')) + '</p>'
+    : '<p style="font-size:18px">' + t(STAY && STAY.aadhaarDone ? 'stDone' : 'stNone') + '</p>'; }
+function renderWishes(w) { $('#wishList').innerHTML = (w || []).map(function (x) { return '<div class="wish">' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.video ? (/^data:/.test(x.video) ? '<video controls playsinline src="' + x.video + '"></video>' : '<iframe loading="lazy" src="https://drive.google.com/file/d/' + encodeURIComponent(x.video) + '/preview" allow="autoplay"></iframe>') : '') + '<b>— ' + esc(x.name) + '</b></div>'; }).join('') || '<p class="lead" style="font-size:17px">' + t('wsFirst') + '</p>'; }
+
+/* ---- members & Aadhaar ---- */
+var MCOUNT = 1;
+function buildMembers() { var box = $('#members'), have = box.children.length;
+  for (var i = have; i < MCOUNT; i++) { var d = document.createElement('div'); d.className = 'mem';
+    d.innerHTML = '<div class="mh"></div><label class="ml"></label><input class="mn" maxlength="80"><label class="mf"></label><input class="mfile" type="file" accept="image/*,application/pdf" multiple>';
+    box.appendChild(d); if (i === 0 && GUEST) d.querySelector('.mn').value = GUEST.name; }
+  while (box.children.length > MCOUNT) box.removeChild(box.lastChild);
+  $('#mCount').textContent = MCOUNT; relabelMembers(); }
+function relabelMembers() { document.querySelectorAll('#members .mem').forEach(function (m, i) { m.querySelector('.mh').textContent = t('member', i + 1); m.querySelector('.ml').textContent = t('mName'); m.querySelector('.mf').textContent = t('mFile'); }); }
+$('#mPlus').onclick = function () { if (MCOUNT < 15) { MCOUNT++; buildMembers(); } };
+$('#mMinus').onclick = function () { if (MCOUNT > 1) { MCOUNT--; buildMembers(); } };
+function readB64(f) { return new Promise(function (res, rej) { var r = new FileReader(); r.onload = function () { res({ name: f.name, type: f.type || 'application/octet-stream', data: String(r.result).split(',')[1] }); }; r.onerror = rej; r.readAsDataURL(f); }); }
+function shrink(f) { if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 900e3) return Promise.resolve(f);
+  return new Promise(function (res) { var im = new Image(); im.onload = function () { var k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(function (b) { res(new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', .85); }; im.onerror = function () { res(f); }; im.src = URL.createObjectURL(f); }); }
+$('#rsvpGo').onclick = function () {
+  if (!GUEST) return openGate();
+  var mems = [].map.call(document.querySelectorAll('#members .mem'), function (m) { return { name: m.querySelector('.mn').value.trim(), files: [].slice.call(m.querySelector('.mfile').files) }; });
+  var err = $('#rsvpErr'); err.textContent = '';
+  if (mems.some(function (m) { return !m.name; })) return err.textContent = t('eNames');
+  if (mems.some(function (m) { return !m.files.length; })) return err.textContent = t('eFiles');
+  if (!$('#consent').checked) return err.textContent = t('eConsent');
+  var ev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { ev[i.name] = i.value; });
+  var b = this; b.disabled = true; b.textContent = t('uploading'); var pg = $('#prog'); pg.style.display = 'block'; pg.firstChild.style.width = '15%';
+  Promise.all(mems.map(function (m) { return Promise.all(m.files.slice(0, 3).map(shrink)).then(function (fs) { if (fs.some(function (f) { return f.size > 5 * 1024 * 1024; })) throw t('eBig'); return Promise.all(fs.map(readB64)); }).then(function (fs) { return { name: m.name, files: fs }; }); }))
+    .then(function (list) { pg.firstChild.style.width = '55%'; return api('submitRsvp', GUEST, { events: ev, food: $('#food').value, note: $('#rsNote').value, members: list }); })
+    .then(function () { pg.firstChild.style.width = '100%'; $('#rsvpForm').style.display = 'none'; $('#rsvpOk').style.display = 'block'; STAY = STAY || {}; STAY.aadhaarDone = true; renderStay(); petals(36); })
+    .catch(function (e) { err.textContent = typeof e === 'string' ? e : t('oops'); })
+    .then(function () { b.disabled = false; b.textContent = t('sendRsvp'); setTimeout(function () { pg.style.display = 'none'; }, 800); }); };
+$('#rsAgain').onclick = function () { $('#rsvpOk').style.display = 'none'; $('#rsvpForm').style.display = ''; };
+
+$('#travelGo').onclick = function () { if (!GUEST) return openGate(); var b = this; b.disabled = true; $('#travelErr').textContent = '';
+  api('submitTravel', GUEST, { date: $('#tDate').value, time: $('#tTime').value, mode: ($('input[name=tm]:checked') || {}).value, pickup: ($('input[name=tp]:checked') || {}).value, notes: $('#tNotes').value })
+    .then(function () { $('#travelForm').style.display = 'none'; $('#travelOk').style.display = 'block'; petals(16); }).catch(function (e) { $('#travelErr').textContent = e; }).then(function () { b.disabled = false; }); };
+
+$('#wishGo').onclick = function () { if (!GUEST) return openGate(); var tx = $('#wsText').value.trim(), f = $('#wsVideo').files[0], er = $('#wishErr'); er.textContent = '';
+  if (!tx && !f) return er.textContent = t('wsNeed'); if (f && f.size > 25 * 1024 * 1024) return er.textContent = t('wsBig');
+  var b = this; b.disabled = true; b.textContent = f ? t('uploading') : t('saving');
+  (f ? readB64(f) : Promise.resolve(null)).then(function (v) { return api('postWish', GUEST, tx, v); })
+    .then(function (w) { renderWishes(w); $('#wsText').value = ''; $('#wsVideo').value = ''; petals(20); }).catch(function (e) { er.textContent = e; })
+    .then(function () { b.disabled = false; b.textContent = t('wsSend'); }); };
+
+/* ---- countdown, counters, petals, reveal ---- */
+function target() { return new Date((D && D.settings.wedding_iso) || '2027-02-16T16:00:00+05:30').getTime(); }
+function tick() { var ms = target() - Date.now(); if (ms < 0) { $('#count').innerHTML = '<div><b>♡</b><span>' + t('married') + '</span></div>'; return; }
+  var s = Math.floor(ms / 1000), v = [[Math.floor(s / 86400), 'days'], [Math.floor(s % 86400 / 3600), 'hours'], [Math.floor(s % 3600 / 60), 'mins'], [s % 60, 'secs']];
+  $('#count').innerHTML = v.map(function (x, i) { return '<div><b>' + (i ? String(x[0]).padStart(2, '0') : x[0]) + '</b><span>' + t(x[1]) + '</span></div>'; }).join(''); $('#stDays').setAttribute('data-count', v[0][0]); }
+setInterval(tick, 1000);
+function countUp(el) { var to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = performance.now();
+  (function f(n) { var p = Math.min(1, (n - t0) / 1800), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString('en-IN') + suf; if (p < 1) requestAnimationFrame(f); })(t0); }
+function petals(n) { for (var i = 0; i < n; i++) (function (i) { var p = document.createElement('i'); p.className = 'petal'; p.style.left = Math.random() * 100 + 'vw'; p.style.background = ['#E59A1C', '#C2185B', '#F6C431', '#B0102A'][i % 4];
+  p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); p.style.animationDuration = (3 + Math.random() * 3) + 's'; p.style.animationDelay = (Math.random() * 1.2) + 's'; document.body.appendChild(p); setTimeout(function () { p.remove(); }, 8000); })(i); }
+var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; el.classList.add('in'); var c = el.querySelector('[data-count]'); if (c && !c.dataset.done) { c.dataset.done = 1; countUp(c); } io.unobserve(el); }); }, { threshold: .15 }) : null;
+function observe() { document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); }); setTimeout(function () { document.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 4000); }
+var secs = ['home', 'events', 'rsvp', 'travel', 'wishes'];
+window.addEventListener('scroll', function () { var cur = 'home'; secs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = id; });
+  document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); }); }, { passive: true });
+document.addEventListener('click', function (e) { var im = e.target.closest('.car img, .gal img'); if (im) { $('#lb img').src = im.src; $('#lb').classList.add('on'); } });
+$('#lb').onclick = function () { this.classList.remove('on'); };
+
+/* ---- boot ---- */
+applyLang(); buildMembers();
+if (GUEST && GUEST.name) { $('#gate').classList.add('hide'); register(); } else openGate();
+api('getData').then(function (d) { D = d; renderAll(); tick(); setTimeout(function () { petals(30); }, 600); }).catch(function (e) { $('#eventList').innerHTML = '<div class="loading">' + esc(e) + '</div>'; });
+observe();
+</script>
+</body>
+</html>
