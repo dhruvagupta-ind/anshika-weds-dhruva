@@ -16,7 +16,7 @@ var SEED = {
     [4,'16 Feb 2027','16 फ़रवरी 2027','Forever, at Dadhikar','सदा के लिए, दधिकर में','Under an eleven-century-old fort in the Aravallis, we begin forever. We would love you there.','अरावली की गोद में ग्यारह सौ वर्ष पुराने किले में हमारे जीवन का नया अध्याय आरंभ होगा। आपकी उपस्थिति हमारा सौभाग्य होगी।']],
   Love: [['Who','Text_EN','Text_HI'],['dhruva','Coming soon — Dhruva is still finding the right words.','जल्द ही — ध्रुव अभी सही शब्द खोज रहे हैं।'],['anshika','Coming soon — Anshika is still finding the right words.','जल्द ही — अंशिका अभी सही शब्द खोज रही हैं।']],
   Gallery: [['PhotoDriveId','Show']],
-  Contacts: [['Side_EN','Side_HI','Name_EN','Name_HI','Phone'],["Groom's family",'वर पक्ष','Shri Dinesh Gupta','श्री दिनेश गुप्ता','919417282177'],["Bride's family",'वधू पक्ष','Shri Anil Gupta (GTC family)','श्री अनिल गुप्ता (जीटीसी परिवार)','919839171772']],
+  Contacts: [['Side_EN','Side_HI','Name_EN','Name_HI','Phone'],["Groom's family",'वर पक्ष','Shri Dinesh Gupta','श्री दिनेश गुप्ता','919417282177'],["Bride's family",'वधू पक्ष','Shri Anil Gupta (JTC family)','श्री अनिल गुप्ता (जेटीसी परिवार)','919839171772']],
   FAQ: [['Q_EN','Q_HI','A_EN','A_HI'],
     ['Where do I stay?','मैं कहाँ ठहरूँगा/ठहरूँगी?','The family arranges stays for outstation guests. Send your RSVP with Aadhaar and we will share your room details.','बाहर से आने वाले अतिथियों के ठहरने की व्यवस्था परिवार कर रहा है। आधार सहित उत्तर भेजें, कमरे का विवरण हम भेजेंगे।'],
     ['When should I arrive?','मुझे कब पहुँचना चाहिए?','Please reach Fort Dadhikar between 10 AM and 2:30 PM on 15 Feb. Haldi starts at 11:30 sharp.','कृपया 15 फ़रवरी को सुबह 10 से दोपहर 2:30 के बीच दधिकर किला पहुँचें। हल्दी ठीक 11:30 बजे आरंभ होगी।'],
