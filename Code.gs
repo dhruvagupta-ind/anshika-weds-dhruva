@@ -1,6 +1,6 @@
 /** Anshika & Dhruva wedding website. Data lives in the Sheet this script creates; the page is loaded from GitHub. */
 var TZ = 'Asia/Kolkata';
-var PAGE_URL = 'https://raw.githubusercontent.com/dhruvagupta-ind/anshika-dhruva-wedding/main/index.html';
+var PAGE_URL = 'https://raw.githubusercontent.com/dhruvagupta-ind/anshika-weds-dhruva/main/index.html';
 var EVH = ['Key','Show','Date_EN','Date_HI','Time_EN','Time_HI','Tag_EN','Tag_HI','Name_EN','Name_HI','Venue_EN','Venue_HI','Dress_EN','Dress_HI','Wear_EN','Wear_HI','Palette','ISO'];
 var SEED = {
   Settings: [['Key','Value'],['wedding_iso','2027-02-16T16:00:00+05:30'],['fort_map','https://maps.google.com/?q=Dadhikar+Fort+Alwar'],['banner_en',''],['banner_hi',''],['aadhaar_folder_id',''],['wish_video_folder_id','']],
