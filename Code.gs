@@ -14,7 +14,7 @@ var SEED = {
     [2,'Then','फिर','A friendship blooms','मित्रता खिली','Shared friends turned into long conversations, and long conversations turned into the best part of every day.','साझे मित्रों से शुरू हुई बातें लंबी बातचीत बनीं, और वही बातचीत हर दिन का सबसे सुंदर पल।'],
     [3,'Then','फिर','Families say yes','परिवारों की स्वीकृति','Two families, one big blessing. The Guptas came together, and a new story began.','दो परिवार, एक बड़ा आशीर्वाद। दोनों गुप्ता परिवार एक हुए, और एक नई कहानी शुरू हुई।'],
     [4,'16 Feb 2027','16 फ़रवरी 2027','Forever, at Dadhikar','सदा के लिए, दधिकर में','Under an eleven-century-old fort in the Aravallis, we begin forever. We would love you there.','अरावली की गोद में ग्यारह सौ वर्ष पुराने किले में हमारे जीवन का नया अध्याय आरंभ होगा। आपकी उपस्थिति हमारा सौभाग्य होगी।']],
-  Love: [['Who','Text_EN','Text_HI'],['dhruva','Coming soon — Dhruva is still finding the right words.','जल्द ही — ध्रुव अभी सही शब्द खोज रहे हैं।'],['anshika','Coming soon — Anshika is still finding the right words.','जल्द ही — अंशिका अभी सही शब्द खोज रही हैं।']],
+  Love: [['Who','Text_EN','Text_HI'],['dhruva','Dhruva loves the caring nature of Anshika.','ध्रुव को अंशिका का ख़याल रखने वाला स्वभाव बहुत प्रिय है।'],['anshika','Anshika loves the name Dhruva.','अंशिका को ध्रुव नाम बहुत प्रिय है।']],
   Gallery: [['PhotoDriveId','Show']],
   Contacts: [['Side_EN','Side_HI','Name_EN','Name_HI','Phone'],["Groom's family",'वर पक्ष','Shri Dinesh Gupta','श्री दिनेश गुप्ता','919417282177'],["Bride's family",'वधू पक्ष','Shri Anil Gupta (JTC family)','श्री अनिल गुप्ता (जेटीसी परिवार)','919839171772']],
   FAQ: [['Q_EN','Q_HI','A_EN','A_HI'],
