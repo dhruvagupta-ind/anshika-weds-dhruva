@@ -288,9 +288,7 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
         <div class="stepper"><button type="button" id="mMinus">−</button><b id="mCount">1</b><button type="button" id="mPlus">+</button></div>
         <p style="font-size:16px;color:var(--muted);margin-top:8px" data-i="aaWhy">For hotel check-in, please add each member's name and upload their Aadhaar card (front and back, photo or PDF).</p>
         <div id="members"></div>
-        <label data-i="food">Food preference</label>
-        <select id="food"><option value="Vegetarian" data-i="fVeg">Vegetarian</option><option value="Jain" data-i="fJain">Jain</option><option value="No onion / garlic" data-i="fNoOG">No onion / garlic</option></select>
-        <label data-i="note">A note for the couple (optional)</label>
+                <label data-i="note">A note for the couple (optional)</label>
         <textarea id="rsNote" maxlength="500"></textarea>
         <label class="consent"><input type="checkbox" id="consent"><span data-i="consent">I agree to share these Aadhaar copies only for hotel check-in. The family keeps them in a private folder and deletes them after the wedding.</span></label>
         <div class="prog" id="prog"><i></i></div>
@@ -326,9 +324,7 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
         <div class="row2"><div><label data-i="aDate">Arrival date</label><select id="tDate"><option>14 Feb 2027</option><option selected>15 Feb 2027</option><option>16 Feb 2027</option></select></div><div><label data-i="aTime">Arrival time</label><input id="tTime" type="time"></div></div>
         <label data-i="by">Coming by</label>
         <div class="seg" id="tMode"><input type="radio" name="tm" id="m1" value="Own car" checked><label for="m1" data-i="car">Own car</label><input type="radio" name="tm" id="m2" value="Train"><label for="m2" data-i="train">Train</label><input type="radio" name="tm" id="m3" value="Flight"><label for="m3" data-i="flight">Flight</label><input type="radio" name="tm" id="m4" value="Bus / taxi"><label for="m4" data-i="taxi">Bus / taxi</label></div>
-        <label data-i="pick">Need a pickup?</label>
-        <div class="seg" id="tPick"><input type="radio" name="tp" id="p1" value="Yes"><label for="p1" data-i="yesPl">Yes please</label><input type="radio" name="tp" id="p2" value="No" checked><label for="p2" data-i="noTh">No, thanks</label></div>
-        <label data-i="tNotes">Train / flight number or notes</label><input id="tNotes" maxlength="200">
+                <label data-i="tNotes">Train / flight number or notes</label><input id="tNotes" maxlength="200">
         <div class="err" id="travelErr"></div>
         <button class="btn gold full" type="button" id="travelGo" style="margin-top:12px" data-i="saveTravel">Save travel details</button>
       </div>
@@ -525,14 +521,14 @@ $('#rsvpGo').onclick = function () {
   var ev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { ev[i.name] = i.value; });
   var b = this; b.disabled = true; b.textContent = t('uploading'); var pg = $('#prog'); pg.style.display = 'block'; pg.firstChild.style.width = '15%';
   Promise.all(mems.map(function (m) { return Promise.all(m.files.slice(0, 3).map(shrink)).then(function (fs) { if (fs.some(function (f) { return f.size > 5 * 1024 * 1024; })) throw t('eBig'); return Promise.all(fs.map(readB64)); }).then(function (fs) { return { name: m.name, files: fs }; }); }))
-    .then(function (list) { pg.firstChild.style.width = '55%'; return api('submitRsvp', GUEST, { events: ev, food: $('#food').value, note: $('#rsNote').value, members: list }); })
+    .then(function (list) { pg.firstChild.style.width = '55%'; return api('submitRsvp', GUEST, { events: ev, note: $('#rsNote').value, members: list }); })
     .then(function () { pg.firstChild.style.width = '100%'; $('#rsvpForm').style.display = 'none'; $('#rsvpOk').style.display = 'block'; STAY = STAY || {}; STAY.aadhaarDone = true; renderStay(); petals(36); })
     .catch(function (e) { err.textContent = typeof e === 'string' ? e : t('oops'); })
     .then(function () { b.disabled = false; b.textContent = t('sendRsvp'); setTimeout(function () { pg.style.display = 'none'; }, 800); }); };
 $('#rsAgain').onclick = function () { $('#rsvpOk').style.display = 'none'; $('#rsvpForm').style.display = ''; };
 
 $('#travelGo').onclick = function () { if (!GUEST) return openGate(); var b = this; b.disabled = true; $('#travelErr').textContent = '';
-  api('submitTravel', GUEST, { date: $('#tDate').value, time: $('#tTime').value, mode: ($('input[name=tm]:checked') || {}).value, pickup: ($('input[name=tp]:checked') || {}).value, notes: $('#tNotes').value })
+  api('submitTravel', GUEST, { date: $('#tDate').value, time: $('#tTime').value, mode: ($('input[name=tm]:checked') || {}).value, notes: $('#tNotes').value })
     .then(function () { $('#travelForm').style.display = 'none'; $('#travelOk').style.display = 'block'; petals(16); }).catch(function (e) { $('#travelErr').textContent = e; }).then(function () { b.disabled = false; }); };
 
 $('#wishGo').onclick = function () { if (!GUEST) return openGate(); var tx = $('#wsText').value.trim(), f = $('#wsVideo').files[0], er = $('#wishErr'); er.textContent = '';
