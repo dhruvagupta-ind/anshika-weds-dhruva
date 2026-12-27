@@ -587,6 +587,10 @@ function renderStay() { var s = STAY && STAY.stay;
 function renderWishes(w) { $('#wishList').innerHTML = (w || []).map(function (x) { return '<div class="wish">' + (x.text ? '<p>' + esc(x.text) + '</p>' : '') + (x.video ? (/^data:/.test(x.video) ? '<video controls playsinline src="' + x.video + '"></video>' : '<iframe loading="lazy" src="https://drive.google.com/file/d/' + encodeURIComponent(x.video) + '/preview" allow="autoplay"></iframe>') : '') + '<b>— ' + esc(x.name) + '</b></div>'; }).join('') || '<p class="lead" style="font-size:17px">' + t('wsFirst') + '</p>'; }
 
 
+
+/* in-page links: Apps Script sets <base target="_top">, so handle #anchors ourselves */
+document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
+  var el = document.getElementById(a.getAttribute('href').slice(1)); ev.preventDefault(); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, true);
 /* ---- save the dates & maps ---- */
 var PAGES = 'https://dhruvagupta-ind.github.io/anshika-weds-dhruva/', VQ = 'Dadhikar Fort, Alwar, Rajasthan';
 var DIR = { g: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(VQ),
