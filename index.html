@@ -247,7 +247,7 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
   <div class="tw" data-i="spTw">The wedding of</div>
   <h1>Anshika &amp; Dhruva</h1>
   <div class="dt" data-i="spDt">15 · 16 · FEB · 2027</div>
-  <button class="open" id="openBtn" type="button"><b>A &amp; D</b><span data-i="tapOpen">Tap to open</span></button>
+  <button class="open" id="openBtn" type="button"><img id="monoImg" alt="अD" style="width:44px;height:44px;object-fit:contain"><span data-i="tapOpen">Tap to open</span></button>
 </div>
 <!-- Entry: who is visiting -->
 <div class="gate hide" id="gate">
@@ -512,7 +512,7 @@ var TRACKS = ['music.m4a', 'music2.m4a'], TI = 0; try { TI = +(localStorage.getI
 function loadTrack() { $('#trackLbl').textContent = (TI + 1) + '/' + TRACKS.length; fetch(CDN + TRACKS[TI]).then(function (r) { return r.arrayBuffer(); }).then(function (b) { MUSIC = b; play(); }).catch(function () {}); }
 $('#trackBtn').onclick = function () { if (SRC && SRC.stop) { try { SRC.stop(); } catch (e) {} } SRC = null; MUSIC = null; TI = (TI + 1) % TRACKS.length; save('ad_track', TI); if (!MUSIC_ON) { MUSIC_ON = true; save('ad_music', 'on'); $('#musicLbl').textContent = t('on'); } unlock(); loadTrack(); };
 loadTrack();
-$('#splashBg').style.backgroundImage = 'url(' + IMG.hero + ')'; $('#splashGanesh').src = IMG.ganesh;
+$('#splashBg').style.backgroundImage = 'url(' + IMG.hero + ')'; $('#monoImg').src = CDN + 'img/monogram.webp'; $('#splashGanesh').src = IMG.ganesh;
 $('#openBtn').onclick = function () { unlock(); $('#splash').classList.add('gone'); petals(36); };
 (function () { var a = []; for (var n = 1; n <= 9; n++) a.push(CDN + 'forts/' + n + '.webp'); a.splice(2, 0, IMG.night); a.splice(5, 0, IMG.palace); a.push(IMG.fortday); $('#fortCar').innerHTML = a.map(function (s) { return '<img loading="lazy" src="' + s + '" alt="Fort Dadhikar">'; }).join(''); })();
 
