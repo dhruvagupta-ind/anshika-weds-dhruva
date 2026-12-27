@@ -1,0 +1,88 @@
+BEGIN:VCALENDAR
+VERSION:2.0
+PRODID:-//Anshika Dhruva//Wedding//EN
+CALSCALE:GREGORIAN
+METHOD:PUBLISH
+X-WR-CALNAME:Anshika & Dhruva Wedding
+X-WR-TIMEZONE:Asia/Kolkata
+BEGIN:VEVENT
+UID:haldi-anshika-weds-dhruva-2027@dhruvagupta-ind.github.io
+DTSTAMP:20261228T000000Z
+DTSTART:20270215T060000Z
+DTEND:20270215T090000Z
+SUMMARY:Sunshine Splash Haldi Ceremony · Anshika & Dhruva
+LOCATION:Fort Dadhikar\, Alwar\, Rajasthan
+DESCRIPTION:Anshika & Dhruva's wedding celebrations. Directions: https://www.google.com/maps/dir/?api=1&destination=Dadhikar+Fort+Alwar+Rajasthan\nWebsite: https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+URL:https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:tilak-anshika-weds-dhruva-2027@dhruvagupta-ind.github.io
+DTSTAMP:20261228T000000Z
+DTSTART:20270215T103000Z
+DTEND:20270215T133000Z
+SUMMARY:The Royal Blessings (Tilak Ceremony) · Anshika & Dhruva
+LOCATION:Fort Dadhikar\, Alwar\, Rajasthan
+DESCRIPTION:Anshika & Dhruva's wedding celebrations. Directions: https://www.google.com/maps/dir/?api=1&destination=Dadhikar+Fort+Alwar+Rajasthan\nWebsite: https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+URL:https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:ring-anshika-weds-dhruva-2027@dhruvagupta-ind.github.io
+DTSTAMP:20261228T000000Z
+DTSTART:20270215T133000Z
+DTEND:20270215T163000Z
+SUMMARY:The Promise Affair Engagement (Ring Ceremony) · Anshika & Dhruva
+LOCATION:Fort Dadhikar\, Alwar\, Rajasthan
+DESCRIPTION:Anshika & Dhruva's wedding celebrations. Directions: https://www.google.com/maps/dir/?api=1&destination=Dadhikar+Fort+Alwar+Rajasthan\nWebsite: https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+URL:https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+BEGIN:VEVENT
+UID:wedding-anshika-weds-dhruva-2027@dhruvagupta-ind.github.io
+DTSTAMP:20261228T000000Z
+DTSTART:20270216T103000Z
+DTEND:20270216T133000Z
+SUMMARY:The Golden Hour Wedding Ceremony · Anshika & Dhruva
+LOCATION:Fort Dadhikar\, Alwar\, Rajasthan
+DESCRIPTION:Anshika & Dhruva's wedding celebrations. Directions: https://www.google.com/maps/dir/?api=1&destination=Dadhikar+Fort+Alwar+Rajasthan\nWebsite: https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+URL:https://dhruvagupta-ind.github.io/anshika-weds-dhruva/
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-P1D
+END:VALARM
+BEGIN:VALARM
+ACTION:DISPLAY
+DESCRIPTION:Reminder
+TRIGGER:-PT2H
+END:VALARM
+END:VEVENT
+END:VCALENDAR

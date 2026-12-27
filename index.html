@@ -567,11 +567,11 @@ function renderAll() { var S = D.settings || {};
   $('#love').innerHTML = (D.love || []).map(function (r) { r = LOVE_OVERRIDE[r.Who] ? Object.assign({}, r, LOVE_OVERRIDE[r.Who]) : r; var d = r.Who === 'dhruva'; return '<div class="card reveal love"><div class="pad"><div class="caps" style="font-size:12px;color:var(--rose)">' + t(d ? 'loveD' : 'loveA') + '</div><div class="who">' + (d ? 'Dhruva' : 'Anshika') + '</div><p>“' + esc(L(r, 'Text')) + '”</p></div></div>'; }).join('');
   $('#eventList').innerHTML = D.events.map(function (e) { var pal = String(e.Palette || '').split(',').filter(Boolean), art = IMG[ART[e.Key]] || IMG.fortday;
     return '<article class="card ev reveal"><div class="ev-art" style="background-image:url(' + art + ')"></div><div class="pad"><div class="tag">' + esc(L(e, 'Tag')) + '</div><h3>' + esc(L(e, 'Name')) + '</h3>' +
-      '<div class="meta"><span class="ic">◷</span><span>' + esc(L(e, 'Date')) + ' · ' + esc(L(e, 'Time')) + '</span><span class="ic">⌖</span><span>' + esc(L(e, 'Venue')) + '</span></div>' +
+      '<div class="meta"><span class="ic">◷</span><span>' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</span><span class="ic">⌖</span><span>' + esc(L(e, 'Venue')) + '</span></div>' +
       '<div class="dress"><div class="caps">' + t('dress') + '</div><div class="name">' + esc(L(e, 'Dress')) + '</div><div class="sw">' + pal.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</div><p>' + esc(L(e, 'Wear')) + '</p></div>' +
       '<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="' + calLink(e) + '">' + t('cal') + '</a><a class="btn ghost" target="_blank" rel="noopener" href="' + DIR.g + '">' + t('dirs') + '</a></div></div></article>'; }).join('');
   var prev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { prev[i.name] = i.value; });
-  $('#rsvpEvents').innerHTML = D.events.map(function (e) { return '<div class="evrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(L(e, 'Date')) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="seg">' +
+  $('#rsvpEvents').innerHTML = D.events.map(function (e) { return '<div class="evrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="seg">' +
     ['Yes', 'No'].map(function (v) { var id = 'r_' + e.Key + v, on = (prev[e.Key] || 'Yes') === v; return '<input type="radio" name="' + e.Key + '" id="' + id + '" value="' + v + '"' + (on ? ' checked' : '') + '><label for="' + id + '">' + t(v === 'Yes' ? 'joining' : 'cant') + '</label>'; }).join('') + '</div></div>'; }).join('');
   $('#gal').innerHTML = (D.gallery || []).length ? D.gallery.map(function (g, i) { return '<img loading="lazy" class="' + (i % 3 === 0 ? 'wide' : '') + '" src="' + drv(g.PhotoDriveId) + '" alt="">'; }).join('')
     : ['hero', 'palace', 'night', 'peacock'].map(function (k, i) { return '<img loading="lazy" class="' + (i === 1 || i === 2 ? 'wide' : '') + '" src="' + IMG[k] + '" alt="">'; }).join('');
@@ -579,6 +579,8 @@ function renderAll() { var S = D.settings || {};
   $('#contactList').innerHTML = (D.contacts || []).map(function (c) { var p = String(c.Phone).replace(/\D/g, ''); return '<div class="ct"><div><small>' + esc(L(c, 'Side')) + '</small><b>' + esc(L(c, 'Name')) + '</b></div><div class="btns" style="margin:0"><a class="btn ghost" href="tel:+' + p + '">' + t('call') + '</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + p + '">WhatsApp</a></div></div>'; }).join('');
   renderSave(); renderWishes(D.wishes); renderStay(); relabelMembers(); observe(); }
 function drv(id) { id = String(id); return /^(https?:|data:)/.test(id) ? id : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1200'; }
+function evDate(e) { var d = new Date(e.ISO); if (isNaN(d)) return e.Date_EN || '';
+  try { return d.toLocaleDateString(LANG === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }); } catch (x) { return e.Date_EN || ''; } }
 function calLink(e) { var a = new Date(e.ISO), b = new Date(a.getTime() + 3 * 36e5), f = function (d) { return d.toISOString().replace(/[-:]|\.\d{3}/g, ''); };
   return 'https://calendar.google.com/calendar/render?action=TEMPLATE&text=' + encodeURIComponent(e.Name_EN + ' · Anshika & Dhruva') + '&dates=' + f(a) + '/' + f(b) + '&location=' + encodeURIComponent('Fort Dadhikar, Alwar'); }
 function renderStay() { var s = STAY && STAY.stay;
@@ -594,18 +596,18 @@ document.addEventListener('click', function (ev) { var a = ev.target.closest && 
 /* ---- save the dates & maps ---- */
 var PAGES = 'https://dhruvagupta-ind.github.io/anshika-weds-dhruva/', VQ = 'Dadhikar Fort, Alwar, Rajasthan';
 var DIR = { g: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(VQ),
-  a: 'https://maps.apple.com/?daddr=' + encodeURIComponent(VQ), w: 'https://waze.com/ul?q=' + encodeURIComponent('Dadhikar Fort Alwar') + '&navigate=yes',
+  a: 'https://maps.apple.com/?daddr=27.6000206,76.5553696&q=' + encodeURIComponent('Fort Dadhikar'), w: 'https://waze.com/ul?ll=27.6000206,76.5553696&navigate=yes',
   v: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(VQ) };
 function outLink(e) { var a = new Date(e.ISO), b = new Date(a.getTime() + 3 * 36e5), f = function (d) { return d.toISOString().replace(/\.\d{3}Z$/, 'Z'); };
   return 'https://outlook.live.com/calendar/0/action/compose?rru=addevent&subject=' + encodeURIComponent(e.Name_EN + ' · Anshika & Dhruva') + '&startdt=' + f(a) + '&enddt=' + f(b) + '&location=' + encodeURIComponent('Fort Dadhikar, Alwar'); }
 function saveText() { var ev = (D && D.events) || [];
-  return t('svT') + ' · Anshika & Dhruva 💍\n' + ev.map(function (e) { return '• ' + L(e, 'Name') + ' — ' + L(e, 'Date') + ', ' + L(e, 'Time'); }).join('\n') +
+  return t('svT') + ' · Anshika & Dhruva 💍\n' + ev.map(function (e) { return '• ' + L(e, 'Name') + ' — ' + evDate(e) + ', ' + L(e, 'Time'); }).join('\n') +
     '\n📍 ' + t('fortName') + ', ' + t('fortAddr') + '\n🧭 ' + DIR.g + '\n🌐 ' + PAGES; }
 function renderSave() {
-  $('#icsAll').href = PAGES + 'wedding.ics';
-  $('#webcal').href = 'webcal://' + PAGES.replace(/^https:\/\//, '') + 'wedding.ics';
-  $('#gSub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + PAGES.replace(/^https:\/\//, '') + 'wedding.ics');
-  $('#saveList').innerHTML = D.events.map(function (e) { return '<div class="svrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(L(e, 'Date')) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="btns">' +
+  $('#icsAll').href = PAGES + 'all-events.ics';
+  $('#webcal').href = 'webcal://' + PAGES.replace(/^https:\/\//, '') + 'all-events.ics';
+  $('#gSub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + PAGES.replace(/^https:\/\//, '') + 'all-events.ics');
+  $('#saveList').innerHTML = D.events.map(function (e) { return '<div class="svrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="btns">' +
     '<a class="btn ghost" target="_blank" rel="noopener" href="' + calLink(e) + '">Google</a>' +
     '<a class="btn ghost" target="_blank" rel="noopener" href="' + PAGES + encodeURIComponent(e.Key) + '.ics">' + t('svApp') + '</a>' +
     '<a class="btn ghost" target="_blank" rel="noopener" href="' + outLink(e) + '">Outlook.com</a></div></div>'; }).join('');
@@ -673,7 +675,7 @@ function petals(n) { for (var i = 0; i < n; i++) (function (i) { var p = documen
   p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); p.style.animationDuration = (3 + Math.random() * 3) + 's'; p.style.animationDelay = (Math.random() * 1.2) + 's'; document.body.appendChild(p); setTimeout(function () { p.remove(); }, 8000); })(i); }
 var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; el.classList.add('in'); var c = el.querySelector('[data-count]'); if (c && !c.dataset.done) { c.dataset.done = 1; countUp(c); } io.unobserve(el); }); }, { threshold: .15 }) : null;
 function observe() { document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); }); setTimeout(function () { document.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 4000); }
-var secs = ['home', 'events', 'rsvp', 'travel', 'wishes'];
+var secs = ['home', 'events', 'save', 'rsvp', 'travel', 'wishes'];
 window.addEventListener('scroll', function () { var cur = 'home'; secs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = id; });
   document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); }); }, { passive: true });
 document.addEventListener('click', function (e) { var im = e.target.closest('.car img, .gal img'); if (im) { $('#lb img').src = im.src; $('#lb').classList.add('on'); } });
