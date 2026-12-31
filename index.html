@@ -237,9 +237,39 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
   .ev h3 { font-family:'Cormorant Garamond', Georgia, serif !important; font-weight:700; font-size:27px; line-height:1.15; letter-spacing:.01em; }
   html[lang=hi] .ev h3 { font-family:'Tiro Devanagari Hindi', serif !important; font-weight:400; font-size:24px; }
 
+  /* v3: surprise splash, compact layout, scroll cues */
+  .splash .cdk { margin-top:18px; font:600 12px 'Cinzel', serif; letter-spacing:.28em; text-transform:uppercase; color:var(--gold2); opacity:.9; }
+  html[lang=hi] .splash .cdk { font-family:'Tiro Devanagari Hindi', serif; letter-spacing:0; font-size:15px; }
+  .spc { display:flex; gap:8px; margin:10px 0 4px; }
+  .spc div { min-width:62px; padding:8px 4px 6px; border:1px solid rgba(233,196,106,.55); border-radius:14px; background:rgba(42,8,18,.45); backdrop-filter:blur(4px); }
+  .spc b { display:block; font:600 26px 'Cinzel', serif; color:var(--gold2); line-height:1.1; font-variant-numeric:tabular-nums; }
+  .spc span { font-size:11px; letter-spacing:.14em; text-transform:uppercase; opacity:.85; }
+  .splash h1 { font-size:clamp(46px, 13vw, 70px); }
+  .splash .open { width:auto; height:auto; padding:12px 26px 12px 14px; border-radius:999px; flex-direction:row; gap:12px; text-align:left; margin-top:26px; background:linear-gradient(180deg, rgba(233,196,106,.28), rgba(58,10,24,.65)); }
+  .splash .open img { width:46px; height:46px; object-fit:contain; }
+  .splash .open .o1 { display:block; font:600 17px 'Cinzel', serif; letter-spacing:.08em; color:var(--gold2); }
+  .splash .open .o2 { display:block; font:italic 15px 'Cormorant Garamond', serif; letter-spacing:0; color:var(--ivory); opacity:.9; margin-top:-2px; }
+  .splash .open > span { line-height:1.2; }
+  .splash .open { display:grid; grid-template-columns:auto 1fr; grid-template-rows:auto auto; column-gap:12px; align-items:center; }
+  .splash .open img { grid-row:1 / span 2; }
+  html[lang=hi] .splash .open .o1 { font-family:'Tiro Devanagari Hindi', serif; letter-spacing:0; }
+  .splash.opening .open { transform:scale(1.08); transition:transform .4s; }
+  section { padding:30px 16px 4px; }
+  .sec-h { margin-bottom:14px; }
+  .sec-h h2 { font-size:44px; }
+  html[lang=hi] .sec-h h2 { font-size:32px; }
+  .card { margin-bottom:14px; border-radius:18px; }
+  .pad { padding:16px 16px 18px; }
+  .scrollhint { animation:bob 1.6s infinite !important; font:600 12px 'Cinzel', serif; letter-spacing:.2em; text-transform:uppercase; opacity:.95; }
+  @keyframes bob { 0%,100% { transform:translateY(0); } 50% { transform:translateY(7px); } }
+  #sprog { position:fixed; top:0; left:0; height:3px; width:0; z-index:60; background:linear-gradient(90deg, #E9C46A, #C2185B); transition:width .1s linear; }
+  #scue { position:fixed; right:14px; bottom:calc(76px + env(safe-area-inset-bottom)); z-index:55; width:44px; height:44px; border-radius:50%; border:0; background:var(--maroon); color:var(--gold2); font-size:20px; box-shadow:0 6px 18px rgba(58,10,24,.35); animation:bob 1.6s infinite; cursor:pointer; transition:opacity .3s; }
+  #scue.off { opacity:0; pointer-events:none; }
+
 </style>
 </head>
 <body>
+<div id="sprog"></div><button id="scue" type="button" aria-label="Scroll down">↓</button>
 <div class="topbar">
   <button class="tb" id="langBtn" type="button"><b data-l="en">EN</b> | <b data-l="hi">हिं</b></button>
   <button class="tb" id="musicBtn" type="button">♪ <span id="musicLbl">On</span></button>
@@ -250,10 +280,11 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
   <div class="sbg" id="splashBg"></div>
   <img class="ganesh" id="splashGanesh" alt="">
   <div class="om">ॐ श्री गणेशाय नमः</div>
-  <div class="tw" data-i="spTw">The wedding of</div>
+  <div class="cdk" data-i="spCd">The countdown has begun</div>
+  <div class="spc" id="spCount"></div>
   <h1>Anshika &amp; Dhruva</h1>
   <div class="dt" data-i="spDt">15 · 16 · FEB · 2027</div>
-  <button class="open" id="openBtn" type="button"><img id="monoImg" alt="अD" style="width:44px;height:44px;object-fit:contain"><span data-i="tapOpen">Tap to open</span></button>
+  <button class="open" id="openBtn" type="button"><img id="monoImg" alt="अD"><span class="o1" data-i="tapOpen">You're invited</span><span class="o2" data-i="tapSub">Tap to celebrate</span></button>
 </div>
 <!-- Entry: who is visiting -->
 <div class="gate hide" id="gate">
@@ -285,7 +316,7 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
     <div class="when caps" data-i="heroWhen">15 &amp; 16 February 2027</div>
     <div class="where" data-i="heroWhere">Fort Dadhikar · Alwar, Rajasthan</div>
     <div class="count" id="count"></div>
-    <div class="scrollhint" data-i="scroll">⌄ scroll</div>
+    <div class="scrollhint" data-i="scroll">Scroll to explore ↓</div>
   </header>
 
   <div id="banner"></div>
@@ -320,31 +351,6 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
   <section id="events">
     <div class="sec-h reveal"><div class="k caps" data-i="evK">The celebrations</div><h2 data-i="evT">Events</h2><div class="orn"><i></i></div></div>
     <div id="eventList"><div class="loading">…</div></div>
-  </section>
-
-  <section id="save">
-    <div class="sec-h reveal"><div class="k caps" data-i="svK">Don't miss a moment</div><h2 data-i="svT">Save the Dates</h2><div class="orn"><i></i></div></div>
-    <div class="card reveal"><div class="pad">
-      <div class="caps sv-h" data-i="svCal">Add to your calendar</div>
-      <a class="btn gold full" id="icsAll" target="_blank" rel="noopener" data-i="svAll">📅 Save all 4 events</a>
-      <p class="sv-n" data-i="svAllN">iPhone, Outlook, Samsung and most phones. Reminders 1 day and 2 hours before are included.</p>
-      <div class="btns"><a class="btn ghost" id="gSub" target="_blank" rel="noopener" data-i="svGAll">Google Calendar (all)</a><a class="btn ghost" id="webcal" target="_blank" rel="noopener" data-i="svSub">Subscribe (auto-updates)</a></div>
-      <div class="caps sv-h" style="margin-top:18px" data-i="svOne">Or add one event at a time</div>
-      <div id="saveList"></div>
-    </div></div>
-    <div class="card reveal"><div class="pad">
-      <div class="caps sv-h" data-i="svKeep">Keep it handy</div>
-      <p class="sv-n" data-i="svKeepN">Save the details to Notes, Reminders, Google Keep, your to-do list or WhatsApp.</p>
-      <div class="btns"><button class="btn" type="button" id="svShare" data-i="svShareB">Share / save anywhere</button><a class="btn ghost" id="svWa" target="_blank" rel="noopener" data-i="svWaB">Send to my WhatsApp</a><button class="btn ghost" type="button" id="svCopy" data-i="svCopyB">Copy details</button></div>
-      <textarea id="svText" readonly rows="7" style="display:none;width:100%;margin-top:10px;font-size:14px"></textarea>
-      <p class="sv-n" id="svMsg" style="color:var(--rose)"></p>
-    </div></div>
-    <div class="card reveal"><div class="pad">
-      <div class="caps sv-h" data-i="svMap">Find the venue</div>
-      <p style="font-size:20px;margin:0 0 4px"><b data-i="fortName">Fort Dadhikar</b> · <span data-i="fortAddr">Dadhikar, Alwar, Rajasthan</span></p>
-      <a class="btn full" id="dirG" target="_blank" rel="noopener" data-i="svDir">🧭 Get directions (Google Maps)</a>
-      <div class="btns"><a class="btn ghost" id="dirA" target="_blank" rel="noopener" data-i="svApple">Apple Maps</a><a class="btn ghost" id="dirW" target="_blank" rel="noopener">Waze</a><a class="btn ghost" id="dirShare" target="_blank" rel="noopener" data-i="svLoc">Share location</a></div>
-    </div></div>
   </section>
 
   <section id="rsvp">
@@ -458,7 +464,6 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
 <nav id="nav">
   <a href="#home" class="on"><span>✦</span><em data-i="nHome">Home</em></a>
   <a href="#events"><span>❀</span><em data-i="nEvents">Events</em></a>
-  <a href="#save"><span>◷</span><em data-i="nSave">Save</em></a>
   <a href="#rsvp"><span>✉</span><em data-i="nRsvp">RSVP</em></a>
   <a href="#travel"><span>➚</span><em data-i="nVenue">Venue</em></a>
   <a href="#wishes"><span>♡</span><em data-i="nWish">Wishes</em></a>
@@ -467,8 +472,8 @@ window.IMG={};['hero','logo','ganesh','peacock','palace','night','fortday'].forE
 
 <script>
 var T = {
-en:{gateT:"Welcome",gateSub:"Please tell us who is visiting, so we can welcome you properly.",yourName:"Your name",phone:"Mobile number",youAre:"You are from",sideB:"Anshika's side",sideG:"Dhruva's side",sideF:"Friends",enter:"Enter",spTw:"The wedding of",spDt:"15 · 16 · FEB · 2027",tapOpen:"Tap to open",parA:"daughter of Mrs. Lata & Mr. Anil Gupta",parD:"son of Mrs. Shalini & Mr. Dinesh Gupta",sideGroomL:"Groom's family",sideBrideL:"Bride's family",famG:"Shalini & Dinesh Gupta",famB:"Lata & Anil Gupta",tkK:"A few details",tkT:"Things to know",tk1h:"Weather",tk1:"Pleasant sunny days, cold nights in February. Please carry a shawl or jacket.",tk2h:"Getting there",tk2:"About 3.5–4 hours by road from Delhi. Nearest station: Alwar Junction.",tk3h:"Parking",tk3:"Parking is available at Fort Dadhikar.",tk4h:"Check-in",tk4:"Check-in from 12 PM on 15 Feb. Check-out by 11 AM on 17 Feb.",fJain:"Jain / no onion-garlic",skip:"Skip for now",privacy:"Used only for the wedding. Never shared.",
-heroWhen:"15 & 16 February 2027",heroWhere:"Fort Dadhikar · Alwar, Rajasthan",scroll:"⌄ scroll",namaste:"Namaste",hello:"Namaste, {n}",invited:"Dear loved ones",
+en:{gateT:"Welcome",gateSub:"Please tell us who is visiting, so we can welcome you properly.",yourName:"Your name",phone:"Mobile number",youAre:"You are from",sideB:"Anshika's side",sideG:"Dhruva's side",sideF:"Friends",enter:"Enter",spTw:"The wedding of",spDt:"15 · 16 · FEB · 2027",tapOpen:"You're invited",tapSub:"Tap to celebrate",spCd:"The countdown has begun",d1:"Day 1 · Mon, 15 Feb",d1s:"Haldi · Tilak · Ring Ceremony",d2:"Day 2 · Tue, 16 Feb",d2s:"The Wedding",parA:"daughter of Mrs. Lata & Mr. Anil Gupta",parD:"son of Mrs. Shalini & Mr. Dinesh Gupta",sideGroomL:"Groom's family",sideBrideL:"Bride's family",famG:"Shalini & Dinesh Gupta",famB:"Lata & Anil Gupta",tkK:"A few details",tkT:"Things to know",tk1h:"Weather",tk1:"Pleasant sunny days, cold nights in February. Please carry a shawl or jacket.",tk2h:"Getting there",tk2:"About 3.5–4 hours by road from Delhi. Nearest station: Alwar Junction.",tk3h:"Parking",tk3:"Parking is available at Fort Dadhikar.",tk4h:"Check-in",tk4:"Check-in from 12 PM on 15 Feb. Check-out by 11 AM on 17 Feb.",fJain:"Jain / no onion-garlic",skip:"Skip for now",privacy:"Used only for the wedding. Never shared.",
+heroWhen:"15 & 16 February 2027",heroWhere:"Fort Dadhikar · Alwar, Rajasthan",scroll:"Scroll to explore ↓",namaste:"Namaste",hello:"Namaste, {n}",invited:"Dear loved ones",
 invFam:"Together with their families",invStd:"SAVE THE DATE",invDt:"15 & 16 February 2027",invVn:"Fort Dadhikar, Alwar, Rajasthan",invRg:"With love and warm regards,",invRg2:"Shalini & Dinesh",rsvpNow:"RSVP now",seeEvents:"See the events",
 st1:"years of Fort Dadhikar",st2:"celebrations",st3:"families, one home",st4:"days to go",storyK:"How it began",storyT:"Our Story",loveD:"What Dhruva loves about Anshika",loveA:"What Anshika loves about Dhruva",
 svK:"Don't miss a moment",svT:"Save the Dates",svCal:"Add to your calendar",svAll:"📅 Save all 4 events",svAllN:"iPhone, Outlook, Samsung and most phones. Reminders 1 day and 2 hours before are included.",svGAll:"Google Calendar (all)",svSub:"Subscribe (auto-updates)",svOne:"Or add one event at a time",svKeep:"Keep it handy",svKeepN:"Save the details to Notes, Reminders, Google Keep, your to-do list or WhatsApp.",svShareB:"Share / save anywhere",svWaB:"Send to my WhatsApp",svCopyB:"Copy details",svCopied:"Copied! Paste it into Notes, Keep or your to-do list.",svSel:"Select the text below and copy it.",svMap:"Find the venue",svDir:"🧭 Get directions (Google Maps)",svApple:"Apple Maps",svLoc:"Share location",svApp:"Apple / Outlook",nSave:"Save",evK:"The celebrations",evT:"Events",dress:"Dress code",cal:"＋ Calendar",dirs:"Directions",
@@ -483,8 +488,8 @@ ftK:"Eleven centuries old",ftT:"Fort Dadhikar",ftText:"Fort Dadhikar stands on a
 glK:"Moments",glT:"Gallery",wsK:"Blessings only",wsT:"Wishes",gift:"Your presence and blessings are all we ask for. No gifts, please.",wsL:"Your wish for Anshika & Dhruva",wsV:"Add a video wish (optional, up to 1 minute)",wsSend:"Send blessing",wsNeed:"Write a wish or add a video.",wsBig:"Video must be under 25 MB (about 1 minute).",wsFirst:"Be the first to leave a wish ♡",
 fqK:"Good to know",fqT:"FAQ",ctK:"Need help? Call the family",call:"Call",ft1:"With love and warm regards",ft2:"Shalini & Dinesh · All Gupta Family",notYou:"Not you? Change name",
 nHome:"Home",nEvents:"Events",nRsvp:"RSVP",nVenue:"Venue",nWish:"Wishes",days:"days",hours:"hours",mins:"mins",secs:"secs",married:"Just married",on:"On",off:"Off",eName:"Please enter your name.",ePhone:"Please enter a 10-digit mobile number.",oops:"Something went wrong. Please try again."},
-hi:{gateT:"स्वागत है",gateSub:"कृपया बताएँ कि आप कौन हैं, ताकि हम आपका उचित स्वागत कर सकें।",yourName:"आपका नाम",phone:"मोबाइल नंबर",youAre:"आप किस ओर से हैं",sideB:"अंशिका की ओर से",sideG:"ध्रुव की ओर से",sideF:"मित्र",enter:"प्रवेश करें",spTw:"शुभ विवाह",spDt:"15 · 16 फ़रवरी 2027",tapOpen:"खोलने के लिए स्पर्श करें",parA:"सुपुत्री श्रीमती लता एवं श्री अनिल गुप्ता",parD:"सुपुत्र श्रीमती शालिनी एवं श्री दिनेश गुप्ता",sideGroomL:"वर पक्ष",sideBrideL:"वधू पक्ष",famG:"शालिनी एवं दिनेश गुप्ता",famB:"लता एवं अनिल गुप्ता",tkK:"कुछ जानकारी",tkT:"ध्यान देने योग्य बातें",tk1h:"मौसम",tk1:"फ़रवरी में दिन सुहावने और रातें ठंडी रहती हैं। कृपया शॉल या जैकेट साथ रखें।",tk2h:"कैसे पहुँचें",tk2:"दिल्ली से सड़क मार्ग से लगभग 3.5–4 घंटे। निकटतम स्टेशन: अलवर जंक्शन।",tk3h:"पार्किंग",tk3:"दधिकर किले में पार्किंग की सुविधा है।",tk4h:"चेक-इन",tk4:"15 फ़रवरी को दोपहर 12 बजे से चेक-इन। 17 फ़रवरी को सुबह 11 बजे तक चेक-आउट।",fJain:"जैन / बिना प्याज़-लहसुन",skip:"अभी छोड़ें",privacy:"यह जानकारी केवल विवाह हेतु है। किसी से साझा नहीं की जाएगी।",
-heroWhen:"15 एवं 16 फ़रवरी 2027",heroWhere:"दधिकर किला · अलवर, राजस्थान",scroll:"⌄ नीचे देखें",namaste:"नमस्ते",hello:"नमस्ते, {n} जी",invited:"प्रिय स्नेहीजन",
+hi:{gateT:"स्वागत है",gateSub:"कृपया बताएँ कि आप कौन हैं, ताकि हम आपका उचित स्वागत कर सकें।",yourName:"आपका नाम",phone:"मोबाइल नंबर",youAre:"आप किस ओर से हैं",sideB:"अंशिका की ओर से",sideG:"ध्रुव की ओर से",sideF:"मित्र",enter:"प्रवेश करें",spTw:"शुभ विवाह",spDt:"15 · 16 फ़रवरी 2027",tapOpen:"आप आमंत्रित हैं",tapSub:"उत्सव में शामिल होने के लिए स्पर्श करें",spCd:"उलटी गिनती आरंभ",d1:"पहला दिन · सोम, 15 फ़रवरी",d1s:"हल्दी · तिलक · सगाई",d2:"दूसरा दिन · मंगल, 16 फ़रवरी",d2s:"विवाह",parA:"सुपुत्री श्रीमती लता एवं श्री अनिल गुप्ता",parD:"सुपुत्र श्रीमती शालिनी एवं श्री दिनेश गुप्ता",sideGroomL:"वर पक्ष",sideBrideL:"वधू पक्ष",famG:"शालिनी एवं दिनेश गुप्ता",famB:"लता एवं अनिल गुप्ता",tkK:"कुछ जानकारी",tkT:"ध्यान देने योग्य बातें",tk1h:"मौसम",tk1:"फ़रवरी में दिन सुहावने और रातें ठंडी रहती हैं। कृपया शॉल या जैकेट साथ रखें।",tk2h:"कैसे पहुँचें",tk2:"दिल्ली से सड़क मार्ग से लगभग 3.5–4 घंटे। निकटतम स्टेशन: अलवर जंक्शन।",tk3h:"पार्किंग",tk3:"दधिकर किले में पार्किंग की सुविधा है।",tk4h:"चेक-इन",tk4:"15 फ़रवरी को दोपहर 12 बजे से चेक-इन। 17 फ़रवरी को सुबह 11 बजे तक चेक-आउट।",fJain:"जैन / बिना प्याज़-लहसुन",skip:"अभी छोड़ें",privacy:"यह जानकारी केवल विवाह हेतु है। किसी से साझा नहीं की जाएगी।",
+heroWhen:"15 एवं 16 फ़रवरी 2027",heroWhere:"दधिकर किला · अलवर, राजस्थान",scroll:"नीचे देखें ↓",namaste:"नमस्ते",hello:"नमस्ते, {n} जी",invited:"प्रिय स्नेहीजन",
 invFam:"अपने परिवारों के आशीर्वाद सहित",invStd:"तिथि सुरक्षित रखें",invDt:"15 एवं 16 फ़रवरी 2027",invVn:"दधिकर किला, अलवर, राजस्थान",invRg:"स्नेह एवं सादर,",invRg2:"शालिनी एवं दिनेश",rsvpNow:"उपस्थिति की सूचना दें",seeEvents:"समारोह देखें",
 st1:"वर्ष पुराना दधिकर किला",st2:"उत्सव",st3:"परिवार, एक घर",st4:"दिन शेष",storyK:"कैसे शुरू हुआ",storyT:"हमारी कहानी",loveD:"ध्रुव को अंशिका में क्या प्रिय है",loveA:"अंशिका को ध्रुव में क्या प्रिय है",
 svK:"कोई पल न छूटे",svT:"तिथियाँ सहेजें",svCal:"अपने कैलेंडर में जोड़ें",svAll:"📅 चारों समारोह सहेजें",svAllN:"आईफ़ोन, आउटलुक, सैमसंग और अधिकांश फ़ोन पर। एक दिन पहले और दो घंटे पहले की याद दिलाने वाली सूचना साथ है।",svGAll:"गूगल कैलेंडर (सभी)",svSub:"सदस्यता लें (स्वतः अद्यतन)",svOne:"या एक-एक समारोह जोड़ें",svKeep:"विवरण सँभालकर रखें",svKeepN:"विवरण नोट्स, रिमाइंडर, गूगल कीप, कार्य-सूची या व्हाट्सऐप में सहेजें।",svShareB:"साझा करें / कहीं भी सहेजें",svWaB:"मेरे व्हाट्सऐप पर भेजें",svCopyB:"विवरण कॉपी करें",svCopied:"कॉपी हो गया! इसे नोट्स, कीप या कार्य-सूची में चिपकाएँ।",svSel:"नीचे दिया पाठ चुनकर कॉपी करें।",svMap:"आयोजन स्थल तक पहुँचें",svDir:"🧭 रास्ता देखें (गूगल मैप्स)",svApple:"ऐपल मैप्स",svLoc:"स्थान साझा करें",svApp:"ऐपल / आउटलुक",nSave:"सहेजें",evK:"उत्सव",evT:"समारोह",dress:"वेशभूषा",cal:"＋ कैलेंडर",dirs:"रास्ता देखें",
@@ -513,6 +518,7 @@ var ART = { haldi: 'hero', tilak: 'palace', ring: 'night', wedding: 'peacock' };
 
 function api(fn) { var a = [].slice.call(arguments, 1); return new Promise(function (res, rej) {
   if (window.google && google.script && google.script.run) { var r = google.script.run.withSuccessHandler(res).withFailureHandler(function (e) { rej(e && e.message ? e.message : String(e)); }); r[fn].apply(r, a); }
+  else if (window.EXEC) fetch(EXEC, { method: 'POST', body: JSON.stringify({ fn: fn, args: a }) }).then(function (r) { return r.json(); }).then(function (j) { j.ok ? res(j.data) : rej(j.error || t('oops')); }).catch(function () { rej(t('oops')); });
   else if (window.MOCK) setTimeout(function () { try { res(MOCK[fn].apply(null, a)); } catch (e) { rej(e.message); } }, 400);
   else rej(t('oops')); }); }
 
@@ -545,7 +551,7 @@ function loadTrack() { $('#trackLbl').textContent = (TI + 1) + '/' + TRACKS.leng
 $('#trackBtn').onclick = function () { if (SRC && SRC.stop) { try { SRC.stop(); } catch (e) {} } SRC = null; MUSIC = null; TI = (TI + 1) % TRACKS.length; save('ad_track', TI); if (!MUSIC_ON) { MUSIC_ON = true; save('ad_music', 'on'); $('#musicLbl').textContent = t('on'); } unlock(); loadTrack(); };
 loadTrack();
 $('#splashBg').style.backgroundImage = 'url(' + IMG.hero + ')'; $('#monoImg').src = CDN + 'img/monogram.webp'; $('#splashGanesh').src = IMG.ganesh;
-$('#openBtn').onclick = function () { unlock(); $('#splash').classList.add('gone'); petals(36); };
+$('#openBtn').onclick = function () { unlock(); var sp = $('#splash'); sp.classList.add('opening'); petals(60); setTimeout(function () { sp.classList.add('gone'); }, 450); };
 (function () { var a = []; for (var n = 1; n <= 9; n++) a.push(CDN + 'forts/' + n + '.webp'); a.splice(2, 0, IMG.night); a.splice(5, 0, IMG.palace); a.push(IMG.fortday); $('#fortCar').innerHTML = a.map(function (s) { return '<img loading="lazy" src="' + s + '" alt="Fort Dadhikar">'; }).join(''); })();
 
 /* ---- entry ---- */
@@ -569,15 +575,15 @@ function renderAll() { var S = D.settings || {};
     return '<article class="card ev reveal"><div class="ev-art" style="background-image:url(' + art + ')"></div><div class="pad"><div class="tag">' + esc(L(e, 'Tag')) + '</div><h3>' + esc(L(e, 'Name')) + '</h3>' +
       '<div class="meta"><span class="ic">◷</span><span>' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</span><span class="ic">⌖</span><span>' + esc(L(e, 'Venue')) + '</span></div>' +
       '<div class="dress"><div class="caps">' + t('dress') + '</div><div class="name">' + esc(L(e, 'Dress')) + '</div><div class="sw">' + pal.map(function (c) { return '<i style="background:' + esc(c) + '"></i>'; }).join('') + '</div><p>' + esc(L(e, 'Wear')) + '</p></div>' +
-      '<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="' + calLink(e) + '">' + t('cal') + '</a><a class="btn ghost" target="_blank" rel="noopener" href="' + DIR.g + '">' + t('dirs') + '</a></div></div></article>'; }).join('');
+      '<div class="btns"><a class="btn ghost" target="_blank" rel="noopener" href="' + DIR.g + '">🧭 ' + t('dirs') + '</a></div></div></article>'; }).join('');
   var prev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { prev[i.name] = i.value; });
-  $('#rsvpEvents').innerHTML = D.events.map(function (e) { return '<div class="evrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="seg">' +
-    ['Yes', 'No'].map(function (v) { var id = 'r_' + e.Key + v, on = (prev[e.Key] || 'Yes') === v; return '<input type="radio" name="' + e.Key + '" id="' + id + '" value="' + v + '"' + (on ? ' checked' : '') + '><label for="' + id + '">' + t(v === 'Yes' ? 'joining' : 'cant') + '</label>'; }).join('') + '</div></div>'; }).join('');
+  $('#rsvpEvents').innerHTML = [['day1', 'd1', 'd1s'], ['day2', 'd2', 'd2s']].map(function (d) { return '<div class="evrow"><div><div class="t">' + t(d[1]) + '</div><div class="d">' + t(d[2]) + '</div></div><div class="seg">' +
+    ['Yes', 'No'].map(function (v) { var id = 'r_' + d[0] + v, on = (prev[d[0]] || 'Yes') === v; return '<input type="radio" name="' + d[0] + '" id="' + id + '" value="' + v + '"' + (on ? ' checked' : '') + '><label for="' + id + '">' + t(v === 'Yes' ? 'joining' : 'cant') + '</label>'; }).join('') + '</div></div>'; }).join('');
   $('#gal').innerHTML = (D.gallery || []).length ? D.gallery.map(function (g, i) { return '<img loading="lazy" class="' + (i % 3 === 0 ? 'wide' : '') + '" src="' + drv(g.PhotoDriveId) + '" alt="">'; }).join('')
     : ['hero', 'palace', 'night', 'peacock'].map(function (k, i) { return '<img loading="lazy" class="' + (i === 1 || i === 2 ? 'wide' : '') + '" src="' + IMG[k] + '" alt="">'; }).join('');
   $('#faqList').innerHTML = (D.faq || []).map(function (f) { return '<details><summary>' + esc(L(f, 'Q')) + '</summary><p>' + esc(L(f, 'A')) + '</p></details>'; }).join('');
   $('#contactList').innerHTML = (D.contacts || []).map(function (c) { var p = String(c.Phone).replace(/\D/g, ''); return '<div class="ct"><div><small>' + esc(L(c, 'Side')) + '</small><b>' + esc(String(L(c, 'Name')).replace(/\s*\((JTC|जेटीसी)[^)]*\)/gi, '')) + '</b></div><div class="btns" style="margin:0"><a class="btn ghost" href="tel:+' + p + '">' + t('call') + '</a><a class="btn" target="_blank" rel="noopener" href="https://wa.me/' + p + '">WhatsApp</a></div></div>'; }).join('');
-  renderSave(); renderWishes(D.wishes); renderStay(); relabelMembers(); observe(); }
+  renderWishes(D.wishes); renderStay(); relabelMembers(); observe(); }
 function drv(id) { id = String(id); return /^(https?:|data:)/.test(id) ? id : 'https://drive.google.com/thumbnail?id=' + encodeURIComponent(id) + '&sz=w1200'; }
 function evDate(e) { var d = new Date(e.ISO); if (isNaN(d)) return e.Date_EN || '';
   try { return d.toLocaleDateString(LANG === 'hi' ? 'hi-IN' : 'en-IN', { weekday: 'short', day: 'numeric', month: 'short', year: 'numeric', timeZone: 'Asia/Kolkata' }); } catch (x) { return e.Date_EN || ''; } }
@@ -593,35 +599,9 @@ function renderWishes(w) { $('#wishList').innerHTML = (w || []).map(function (x)
 /* in-page links: Apps Script sets <base target="_top">, so handle #anchors ourselves */
 document.addEventListener('click', function (ev) { var a = ev.target.closest && ev.target.closest('a[href^="#"]'); if (!a) return;
   var el = document.getElementById(a.getAttribute('href').slice(1)); ev.preventDefault(); if (el) el.scrollIntoView({ behavior: 'smooth', block: 'start' }); }, true);
-/* ---- save the dates & maps ---- */
-var PAGES = 'https://dhruvagupta-ind.github.io/anshika-weds-dhruva/', VQ = 'Dadhikar Fort, Alwar, Rajasthan';
-var DIR = { g: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent(VQ),
-  a: 'https://maps.apple.com/?daddr=27.6000206,76.5553696&q=' + encodeURIComponent('Fort Dadhikar'), w: 'https://waze.com/ul?ll=27.6000206,76.5553696&navigate=yes',
-  v: 'https://www.google.com/maps/search/?api=1&query=' + encodeURIComponent(VQ) };
-function outLink(e) { var a = new Date(e.ISO), b = new Date(a.getTime() + 3 * 36e5), f = function (d) { return d.toISOString().replace(/\.\d{3}Z$/, 'Z'); };
-  return 'https://outlook.live.com/calendar/0/action/compose?rru=addevent&subject=' + encodeURIComponent(e.Name_EN + ' · Anshika & Dhruva') + '&startdt=' + f(a) + '&enddt=' + f(b) + '&location=' + encodeURIComponent('Fort Dadhikar, Alwar'); }
-function saveText() { var ev = (D && D.events) || [];
-  return t('svT') + ' · Anshika & Dhruva 💍\n' + ev.map(function (e) { return '• ' + L(e, 'Name') + ' — ' + evDate(e) + ', ' + L(e, 'Time'); }).join('\n') +
-    '\n📍 ' + t('fortName') + ', ' + t('fortAddr') + '\n🧭 ' + DIR.g + '\n🌐 ' + PAGES; }
-function renderSave() {
-  $('#icsAll').href = PAGES + 'all-events.ics';
-  $('#webcal').href = 'webcal://' + PAGES.replace(/^https:\/\//, '') + 'all-events.ics';
-  $('#gSub').href = 'https://calendar.google.com/calendar/r?cid=' + encodeURIComponent('webcal://' + PAGES.replace(/^https:\/\//, '') + 'all-events.ics');
-  $('#saveList').innerHTML = D.events.map(function (e) { return '<div class="svrow"><div><div class="t">' + esc(L(e, 'Name')) + '</div><div class="d">' + esc(evDate(e)) + ' · ' + esc(L(e, 'Time')) + '</div></div><div class="btns">' +
-    '<a class="btn ghost" target="_blank" rel="noopener" href="' + calLink(e) + '">Google</a>' +
-    '<a class="btn ghost" target="_blank" rel="noopener" href="' + PAGES + encodeURIComponent(e.Key) + '.ics">' + t('svApp') + '</a>' +
-    '<a class="btn ghost" target="_blank" rel="noopener" href="' + outLink(e) + '">Outlook.com</a></div></div>'; }).join('');
-  $('#svWa').href = 'https://wa.me/?text=' + encodeURIComponent(saveText());
-  $('#dirG').href = DIR.g; $('#dirA').href = DIR.a; $('#dirW').href = DIR.w;
-  $('#dirShare').href = 'https://wa.me/?text=' + encodeURIComponent('📍 ' + t('fortName') + ', ' + t('fortAddr') + '\n' + DIR.v); }
-function showText(msg) { var ta = $('#svText'); ta.value = saveText(); ta.style.display = 'block'; ta.focus(); ta.select(); $('#svMsg').textContent = msg; }
-$('#svCopy').onclick = function () { var tx = saveText();
-  (navigator.clipboard && navigator.clipboard.writeText ? navigator.clipboard.writeText(tx) : Promise.reject())
-    .then(function () { $('#svMsg').textContent = t('svCopied'); })
-    .catch(function () { showText(t('svSel')); try { if (document.execCommand('copy')) $('#svMsg').textContent = t('svCopied'); } catch (x) {} }); };
-$('#svShare').onclick = function () { var tx = saveText();
-  if (navigator.share) navigator.share({ title: 'Anshika & Dhruva', text: tx }).catch(function (e) { if (!e || e.name !== 'AbortError') $('#svCopy').onclick(); });
-  else $('#svCopy').onclick(); };
+/* ---- maps ---- */
+var DIR = { g: 'https://www.google.com/maps/dir/?api=1&destination=' + encodeURIComponent('Dadhikar Fort, Alwar, Rajasthan') };
+
 /* ---- members & Aadhaar ---- */
 var MCOUNT = 1;
 function buildMembers() { var box = $('#members'), have = box.children.length;
@@ -643,7 +623,7 @@ $('#rsvpGo').onclick = function () {
   if (mems.some(function (m) { return !m.name; })) return err.textContent = t('eNames');
   if (mems.some(function (m) { return !m.files.length; })) return err.textContent = t('eFiles');
   if (!$('#consent').checked) return err.textContent = t('eConsent');
-  var ev = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { ev[i.name] = i.value; });
+  var dy = {}; document.querySelectorAll('#rsvpEvents input:checked').forEach(function (i) { dy[i.name] = i.value; }); var ev = { haldi: dy.day1, tilak: dy.day1, ring: dy.day1, wedding: dy.day2 };
   var b = this; b.disabled = true; b.textContent = t('uploading'); var pg = $('#prog'); pg.style.display = 'block'; pg.firstChild.style.width = '15%';
   Promise.all(mems.map(function (m) { return Promise.all(m.files.slice(0, 3).map(shrink)).then(function (fs) { if (fs.some(function (f) { return f.size > 5 * 1024 * 1024; })) throw t('eBig'); return Promise.all(fs.map(readB64)); }).then(function (fs) { return { name: m.name, files: fs }; }); }))
     .then(function (list) { pg.firstChild.style.width = '55%'; return api('submitRsvp', GUEST, { events: ev, food: $('#food').value, note: $('#rsNote').value, members: list }); })
@@ -667,7 +647,9 @@ $('#wishGo').onclick = function () { if (!GUEST) return openGate(); var tx = $('
 function target() { return new Date((D && D.settings.wedding_iso) || '2027-02-16T16:00:00+05:30').getTime(); }
 function tick() { var ms = target() - Date.now(); if (ms < 0) { $('#count').innerHTML = '<div><b>♡</b><span>' + t('married') + '</span></div>'; return; }
   var s = Math.floor(ms / 1000), v = [[Math.floor(s / 86400), 'days'], [Math.floor(s % 86400 / 3600), 'hours'], [Math.floor(s % 3600 / 60), 'mins'], [s % 60, 'secs']];
-  $('#count').innerHTML = v.map(function (x, i) { return '<div><b>' + (i ? String(x[0]).padStart(2, '0') : x[0]) + '</b><span>' + t(x[1]) + '</span></div>'; }).join(''); $('#stDays').setAttribute('data-count', v[0][0]); }
+  $('#count').innerHTML = v.map(function (x, i) { return '<div><b>' + (i ? String(x[0]).padStart(2, '0') : x[0]) + '</b><span>' + t(x[1]) + '</span></div>'; }).join(''); $('#stDays').setAttribute('data-count', v[0][0]);
+  var sc = $('#spCount'); if (sc) sc.innerHTML = v.map(function (x, i) { return '<div><b>' + (i ? String(x[0]).padStart(2, '0') : x[0]) + '</b><span>' + t(x[1]) + '</span></div>'; }).join(''); }
+tick();
 setInterval(tick, 1000);
 function countUp(el) { var to = +el.getAttribute('data-count'), suf = el.getAttribute('data-suffix') || '', t0 = performance.now();
   (function f(n) { var p = Math.min(1, (n - t0) / 1800), e = 1 - Math.pow(1 - p, 3); el.textContent = Math.round(to * e).toLocaleString('en-IN') + suf; if (p < 1) requestAnimationFrame(f); })(t0); }
@@ -675,9 +657,11 @@ function petals(n) { for (var i = 0; i < n; i++) (function (i) { var p = documen
   p.style.setProperty('--dx', (Math.random() * 120 - 60) + 'px'); p.style.animationDuration = (3 + Math.random() * 3) + 's'; p.style.animationDelay = (Math.random() * 1.2) + 's'; document.body.appendChild(p); setTimeout(function () { p.remove(); }, 8000); })(i); }
 var io = 'IntersectionObserver' in window ? new IntersectionObserver(function (es) { es.forEach(function (e) { if (!e.isIntersecting) return; var el = e.target; el.classList.add('in'); var c = el.querySelector('[data-count]'); if (c && !c.dataset.done) { c.dataset.done = 1; countUp(c); } io.unobserve(el); }); }, { threshold: .15 }) : null;
 function observe() { document.querySelectorAll('.reveal:not(.in)').forEach(function (el) { io ? io.observe(el) : el.classList.add('in'); }); setTimeout(function () { document.querySelectorAll('.reveal').forEach(function (el) { if (el.getBoundingClientRect().top < innerHeight) el.classList.add('in'); }); }, 4000); }
-var secs = ['home', 'events', 'save', 'rsvp', 'travel', 'wishes'];
+var secs = ['home', 'events', 'rsvp', 'travel', 'wishes'];
 window.addEventListener('scroll', function () { var cur = 'home'; secs.forEach(function (id) { var el = document.getElementById(id); if (el && el.getBoundingClientRect().top < innerHeight * 0.45) cur = id; });
   document.querySelectorAll('nav a').forEach(function (a) { a.classList.toggle('on', a.getAttribute('href') === '#' + cur); }); }, { passive: true });
+window.addEventListener('scroll', function () { var h = document.documentElement, p = h.scrollTop / Math.max(1, h.scrollHeight - innerHeight); $('#sprog').style.width = (p * 100) + '%'; $('#scue').classList.toggle('off', p > .92); }, { passive: true });
+$('#scue').onclick = function () { scrollBy({ top: innerHeight * .8, behavior: 'smooth' }); };
 document.addEventListener('click', function (e) { var im = e.target.closest('.car img, .gal img'); if (im) { $('#lb img').src = im.src; $('#lb').classList.add('on'); } });
 $('#lb').onclick = function () { this.classList.remove('on'); };
 
@@ -685,7 +669,9 @@ $('#lb').onclick = function () { this.classList.remove('on'); };
 applyLang(); buildMembers();
 var SKIPPED = false; try { SKIPPED = localStorage.getItem('ad_skip') === '1'; } catch (e) {}
 if (GUEST && GUEST.name) { $('#gate').classList.add('hide'); register(); }
-api('getData').then(function (d) { D = d; renderAll(); tick(); setTimeout(function () { petals(30); }, 600); }).catch(function (e) { $('#eventList').innerHTML = '<div class="loading">' + esc(e) + '</div>'; });
+var CACHED = null; try { CACHED = JSON.parse(localStorage.getItem('ad_data') || 'null'); } catch (e) {}
+if (CACHED) { D = CACHED; try { renderAll(); tick(); } catch (e) {} }
+api('getData').then(function (d) { D = d; renderAll(); tick(); try { localStorage.setItem('ad_data', JSON.stringify(d)); } catch (e) {} }).catch(function (e) { $('#eventList').innerHTML = '<div class="loading">' + esc(e) + '</div>'; });
 observe();
 </script>
 </body>

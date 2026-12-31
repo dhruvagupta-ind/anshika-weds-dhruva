@@ -50,6 +50,7 @@ function setup() {
   return ss.getUrl();
 }
 function doGet(e) {
+  if (e && e.parameter && e.parameter.api) { var ar = []; try { ar = JSON.parse(e.parameter.args || '[]'); } catch (x) {} return api_(e.parameter.api, ar); }
   if (!PropertiesService.getScriptProperties().getProperty('READY')) setup();
   var c = CacheService.getScriptCache(), html = (e && e.parameter && e.parameter.fresh) ? null : c.get('page');
   if (!html) { html = UrlFetchApp.fetch(PAGE_URL + '?t=' + Date.now()).getContentText(); try { c.put('page', html, 300); } catch (x) {} }
@@ -111,3 +112,11 @@ function postWish(g, text, video) {
   if (!text && !vid) throw new Error('Write a wish or add a video.');
   append_('Wishes', [now_(), clean_(g.name, 80), text, vid, 'yes']); return getWishes();
 }
+
+/* JSON API for the static GitHub Pages site */
+var API_ = { getData: getData, getWishes: getWishes, register: register, submitRsvp: submitRsvp, submitTravel: submitTravel, postWish: postWish };
+function api_(fn, args) { var out;
+  try { if (!PropertiesService.getScriptProperties().getProperty('READY')) setup(); if (!API_[fn]) throw new Error('Unknown call'); out = { ok: true, data: API_[fn].apply(null, args || []) }; }
+  catch (err) { out = { ok: false, error: (err && err.message) || String(err) }; }
+  return ContentService.createTextOutput(JSON.stringify(out)).setMimeType(ContentService.MimeType.JSON); }
+function doPost(e) { var b = {}; try { b = JSON.parse(e.postData.contents); } catch (x) {} return api_(b.fn, b.args); }
