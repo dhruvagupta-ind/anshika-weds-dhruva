@@ -113,8 +113,17 @@ function postWish(g, text, video) {
   append_('Wishes', [now_(), clean_(g.name, 80), text, vid, 'yes']); return getWishes();
 }
 
+
+/** Reception RSVP (18 Feb, Sohi Banquets) */
+function submitReception(g, r) {
+  need_(g); r = r || {}; var ss = ss_(), sh = ss.getSheetByName('Reception RSVP');
+  if (!sh) { sh = ss.insertSheet('Reception RSVP'); sh.appendRow(['Time', 'Name', 'Phone', 'Attending', 'Guests', 'Guest names', 'Food', 'Note']); sh.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#F3E5C0'); sh.setFrozenRows(1); }
+  append_('Reception RSVP', [now_(), clean_(g.name, 80), "'" + phone_(g.phone), clean_(r.attending, 5), Math.max(0, Math.min(20, +r.count || 0)), clean_(r.names, 300), clean_(r.food, 30), clean_(r.note, 500)]);
+  return true;
+}
+
 /* JSON API for the static GitHub Pages site */
-var API_ = { getData: getData, getWishes: getWishes, register: register, submitRsvp: submitRsvp, submitTravel: submitTravel, postWish: postWish };
+var API_ = { getData: getData, getWishes: getWishes, register: register, submitRsvp: submitRsvp, submitTravel: submitTravel, postWish: postWish, submitReception: submitReception };
 function api_(fn, args) { var out;
   try { if (!PropertiesService.getScriptProperties().getProperty('READY')) setup(); if (!API_[fn]) throw new Error('Unknown call'); out = { ok: true, data: API_[fn].apply(null, args || []) }; }
   catch (err) { out = { ok: false, error: (err && err.message) || String(err) }; }
