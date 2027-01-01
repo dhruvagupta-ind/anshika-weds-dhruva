@@ -114,11 +114,25 @@ function postWish(g, text, video) {
 }
 
 
-/** Reception RSVP (18 Feb, Sohi Banquets) */
+/** Reception RSVP (18 Feb, Sohi Banquets); Aadhaar for stay goes to the PRIVATE folder */
 function submitReception(g, r) {
-  need_(g); r = r || {}; var ss = ss_(), sh = ss.getSheetByName('Reception RSVP');
-  if (!sh) { sh = ss.insertSheet('Reception RSVP'); sh.appendRow(['Time', 'Name', 'Phone', 'Attending', 'Guests', 'Guest names', 'Food', 'Note']); sh.getRange(1, 1, 1, 8).setFontWeight('bold').setBackground('#F3E5C0'); sh.setFrozenRows(1); }
-  append_('Reception RSVP', [now_(), clean_(g.name, 80), "'" + phone_(g.phone), clean_(r.attending, 5), Math.max(0, Math.min(20, +r.count || 0)), clean_(r.names, 300), clean_(r.food, 30), clean_(r.note, 500)]);
+  need_(g); r = r || {}; var ss = ss_(), sh = ss.getSheetByName('Reception RSVP'), t = now_(), ph = phone_(g.phone);
+  if (!sh) { sh = ss.insertSheet('Reception RSVP'); sh.appendRow(['Time', 'Name', 'Phone', 'Attending', 'Guests', 'Guest names', 'Food', 'Stay needed', 'Stay people', 'Note']); sh.getRange(1, 1, 1, 10).setFontWeight('bold').setBackground('#F3E5C0'); sh.setFrozenRows(1); }
+  var mem = r.stay === 'Yes' ? (r.members || []).slice(0, 20) : [];
+  if (r.stay === 'Yes') {
+    if (!mem.length) throw new Error('Please add each person who needs the stay.');
+    mem.forEach(function (m) { if (!clean_(m.name, 80)) throw new Error('Please enter the name of every person who needs the stay.'); if (!m.files || !m.files.length) throw new Error('Please upload the Aadhaar card of every person who needs the stay.'); });
+    var folder = DriveApp.getFolderById(settings_().aadhaar_folder_id);
+    mem.forEach(function (m) {
+      var links = m.files.slice(0, 3).map(function (f, k) {
+        if (!/^(image\/(jpeg|png|webp|heic|heif)|application\/pdf)$/.test(f.type)) throw new Error('Only photos or PDF please.');
+        var b = Utilities.base64Decode(f.data); if (b.length > 5 * 1024 * 1024) throw new Error('Each file must be under 5 MB.');
+        return folder.createFile(Utilities.newBlob(b, f.type, 'RECEPTION_' + ph + '_' + clean_(m.name, 40) + '_' + (k + 1) + '_' + clean_(f.name, 50))).getUrl();
+      });
+      append_('Aadhaar', [t, clean_(g.name, 80) + ' (Reception)', "'" + ph, clean_(m.name, 80), links.join('\n'), 'Yes']);
+    });
+  }
+  append_('Reception RSVP', [t, clean_(g.name, 80), "'" + ph, clean_(r.attending, 5), Math.max(0, Math.min(20, +r.count || 0)), clean_(r.names, 300), clean_(r.food, 30), r.stay === 'Yes' ? 'Yes' : 'No', mem.length, clean_(r.note, 500)]);
   return true;
 }
 
