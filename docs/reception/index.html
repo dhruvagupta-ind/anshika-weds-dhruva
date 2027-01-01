@@ -53,7 +53,8 @@
   /* intro video */
   .intro { position:fixed; inset:0; z-index:95; background:#000; display:none; align-items:center; justify-content:center; }
   .intro.on { display:flex; } .intro video { width:100%; height:100%; object-fit:contain; }
-  .skip { position:absolute; right:14px; top:calc(14px + env(safe-area-inset-top)); border:1px solid rgba(255,255,255,.5); background:rgba(0,0,0,.35); color:#fff; border-radius:999px; padding:7px 16px; font:600 13px 'Cinzel', serif; letter-spacing:.1em; cursor:pointer; }
+  .skip { position:absolute; left:50%; transform:translateX(-50%); bottom:calc(26px + env(safe-area-inset-bottom)); border:1.5px solid var(--gold2); background:linear-gradient(180deg, #FFF8EC, #F2DDBF); color:var(--wine); border-radius:999px; padding:12px 24px; font:600 15px 'Cinzel', serif; letter-spacing:.08em; cursor:pointer; box-shadow:0 8px 24px rgba(0,0,0,.4); white-space:nowrap; }
+  html[lang=hi] .skip { font-family:'Tiro Devanagari Hindi', serif; letter-spacing:0; }
 
   /* hero */
   .hero { position:relative; min-height:100svh; display:flex; flex-direction:column; align-items:center; justify-content:flex-end; text-align:center; padding:24px 18px 40px; color:#fff; background:#E7D3BD url(sunset.jpg) center 40% / cover no-repeat; }
@@ -177,7 +178,7 @@
 
 <div class="intro" id="intro">
   <video id="introVid" playsinline preload="auto" src="intro.mp4"></video>
-  <button class="skip" id="skipBtn" type="button" data-i="skip">Skip</button>
+  <button class="skip" id="skipBtn" type="button" data-i="attend">I'm attending 🎉</button>
 </div>
 
 <audio id="bgm" src="music.m4a" loop preload="none"></audio>
@@ -281,7 +282,7 @@
 <script>
 var $ = function (q) { return document.querySelector(q); };
 var T = {
-en: { spK:"The wedding reception of", spDt:"18 · FEB · 2027", tapOpen:"Tap to open", skip:"Skip", heroK:"Wedding Reception", heroWhen:"18 FEBRUARY 2027 · 12 PM ONWARDS", heroWhere:"Sohi Banquets · Zirakpur, Punjab", scroll:"Scroll to explore ↓",
+en: { spK:"The wedding reception of", spDt:"18 · FEB · 2027", tapOpen:"Tap to open", attend:"I'm attending 🎉", heroK:"Wedding Reception", heroWhen:"18 FEBRUARY 2027 · 12 PM ONWARDS", heroWhere:"Sohi Banquets · Zirakpur, Punjab", scroll:"Scroll to explore ↓",
   days:"Days", hours:"Hours", mins:"Mins", secs:"Secs", married:"Just married!",
   fam:"Together with their families", req:"request the pleasure of your company as they celebrate their wedding reception.", std:"SAVE THE DATE", dt:"18 February 2027", vn:"SOHI BANQUETS, ZIRAKPUR (PB.)", tm:"12 PM onwards", rg:"With love and warm regards,", host:"Shalini & Dinesh Gupta", rsvpNow:"RSVP now", seeVenue:"See the venue",
   vK:"Join us at", vT:"The Reception", dDate:"Date", dDateV:"Thursday, 18 February 2027", dTime:"Time", dTimeV:"12 PM onwards", dTimeN:"Lunch will be served.", dVen:"Venue", dVenV:"Sohi Banquets, Zirakpur", dAddr:"National Highway, near Paras Downtown Square Mall, Sector 19, Zirakpur, Punjab 140603", dirs:"🧭 Directions",
@@ -290,7 +291,7 @@ en: { spK:"The wedding reception of", spDt:"18 · FEB · 2027", tapOpen:"Tap to 
   eName:"Please enter your name and a 10-digit mobile number.",
   wsK:"Blessings only", wsT:"Wishes", gift:"Your presence and blessings are all we ask for.", wsL:"Your wish for Dhruva & Anshika", wsV:"Add a video wish (optional, up to 1 minute)", wsSend:"Send blessing", wsNeed:"Write a wish or add a video.", wsBig:"Video must be under 25 MB.", uploading:"Uploading…", wsFirst:"Be the first to leave a wish ♡", wsNeedName:"Please fill your name and mobile number in the RSVP form first.",
   ctK:"Need help? Call the family", ctSide:"Groom's family", ctName:"Shri Dinesh Gupta", call:"Call", ft1:"With love and warm regards", nHome:"Home", nInv:"Invite", nVen:"Venue", nRsvp:"RSVP", nWish:"Wishes", on:"On", off:"Off", oops:"Something went wrong. Please try again." },
-hi: { spK:"विवाह स्वागत समारोह", spDt:"18 · फ़रवरी · 2027", tapOpen:"खोलने के लिए स्पर्श करें", skip:"आगे बढ़ें", heroK:"विवाह स्वागत समारोह", heroWhen:"18 फ़रवरी 2027 · दोपहर 12 बजे से", heroWhere:"सोही बैंक्वेट्स · ज़ीरकपुर, पंजाब", scroll:"नीचे देखें ↓",
+hi: { spK:"विवाह स्वागत समारोह", spDt:"18 · फ़रवरी · 2027", tapOpen:"खोलने के लिए स्पर्श करें", attend:"मैं आ रहा/रही हूँ 🎉", heroK:"विवाह स्वागत समारोह", heroWhen:"18 फ़रवरी 2027 · दोपहर 12 बजे से", heroWhere:"सोही बैंक्वेट्स · ज़ीरकपुर, पंजाब", scroll:"नीचे देखें ↓",
   days:"दिन", hours:"घंटे", mins:"मिनट", secs:"सेकंड", married:"शुभ विवाह!",
   fam:"अपने परिवारों के साथ", req:"अपने विवाह स्वागत समारोह में आपकी गरिमामयी उपस्थिति की कामना करते हैं।", std:"तिथि सहेजें", dt:"18 फ़रवरी 2027", vn:"सोही बैंक्वेट्स, ज़ीरकपुर (पंजाब)", tm:"दोपहर 12 बजे से", rg:"स्नेह एवं सादर,", host:"शालिनी एवं दिनेश गुप्ता", rsvpNow:"उपस्थिति बताएँ", seeVenue:"स्थल देखें",
   vK:"पधारें", vT:"स्वागत समारोह", dDate:"तिथि", dDateV:"गुरुवार, 18 फ़रवरी 2027", dTime:"समय", dTimeV:"दोपहर 12 बजे से", dTimeN:"दोपहर का भोजन रहेगा।", dVen:"स्थल", dVenV:"सोही बैंक्वेट्स, ज़ीरकपुर", dAddr:"राष्ट्रीय राजमार्ग, पारस डाउनटाउन स्क्वेयर मॉल के पास, सेक्टर 19, ज़ीरकपुर, पंजाब 140603", dirs:"🧭 रास्ता देखें",
@@ -315,7 +316,8 @@ function playBgm() { if (!MUSIC) return; bgm.volume = .7; var p = bgm.play(); if
 $('#musicBtn').onclick = function () { MUSIC = !MUSIC; $('#musicLbl').textContent = t(MUSIC ? 'on' : 'off'); var v = $('#introVid'); if (MUSIC) { if ($('#intro').classList.contains('on')) v.muted = false; else playBgm(); } else { bgm.pause(); v.muted = true; } };
 function reveal() { var v = $('#introVid'); v.pause(); $('#intro').classList.remove('on'); $('#splash').classList.add('gone'); petals(50); playBgm(); save('rc_seen', '1'); }
 $('#openBtn').onclick = function () { var v = $('#introVid'); $('#intro').classList.add('on'); v.muted = !MUSIC; v.currentTime = 0; var p = v.play(); if (p && p.catch) p.catch(function () { reveal(); }); };
-$('#introVid').onended = reveal; $('#skipBtn').onclick = reveal;
+$('#introVid').onended = reveal;
+$('#skipBtn').onclick = function () { reveal(); $('#a1').checked = true; $('#moreBox').classList.remove('dim'); setTimeout(function () { $('#rsvp').scrollIntoView({ behavior: 'smooth', block: 'start' }); }, 700); };
 
 /* countdown */
 var TARGET = new Date('2027-02-18T12:00:00+05:30').getTime();
