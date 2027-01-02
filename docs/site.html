@@ -570,13 +570,14 @@ $('#openBtn').onclick = function () { unlock(); var sp = $('#splash'); sp.classL
 (function () { var a = []; for (var n = 1; n <= 9; n++) a.push(CDN + 'forts/' + n + '.webp'); a.splice(2, 0, IMG.night); a.splice(5, 0, IMG.palace); a.push(IMG.fortday); $('#fortCar').innerHTML = a.map(function (s) { return '<img loading="lazy" src="' + s + '" alt="Fort Dadhikar">'; }).join(''); })();
 
 /* ---- entry ---- */
+var AFTER_GATE = null;
 function openGate() { $('#gate').classList.remove('hide'); $('#gName').value = (GUEST && GUEST.name) || new URLSearchParams(location.search).get('n') || ''; $('#gPhone').value = (GUEST && GUEST.phone) || new URLSearchParams(location.search).get('p') || ''; }
 $('#gGo').onclick = function () { var n = $('#gName').value.trim(), p = $('#gPhone').value.replace(/\D/g, '').slice(-10), s = document.querySelector('input[name=gside]:checked');
   if (!n) return $('#gErr').textContent = t('eName'); if (p.length < 10) return $('#gErr').textContent = t('ePhone');
-  GUEST = { name: n, phone: p, side: s ? s.value : '' }; save('ad_guest', JSON.stringify(GUEST)); $('#gate').classList.add('hide'); unlock(); greet(); petals(30); register(); };
+  GUEST = { name: n, phone: p, side: s ? s.value : '' }; save('ad_guest', JSON.stringify(GUEST)); $('#gate').classList.add('hide'); unlock(); greet(); petals(30); register(); if (AFTER_GATE) { var ag = AFTER_GATE; AFTER_GATE = null; setTimeout(function () { ag.click(); }, 350); } };
 function register() { if (!GUEST) return; api('register', GUEST).then(function (r) { STAY = r; renderStay(); }).catch(function () {}); }
 function greet() { $('#hello').textContent = GUEST ? t('hello', first(GUEST.name)) : t('invited'); $('#rsFor').textContent = GUEST ? t('rsFor', GUEST.name) : ''; if (GUEST && !$('.mem input')) buildMembers(); }
-$('#gSkip').onclick = function () { save('ad_skip', '1'); $('#gate').classList.add('hide'); unlock(); petals(20); };
+$('#gSkip').onclick = function () { AFTER_GATE = null; save('ad_skip', '1'); $('#gate').classList.add('hide'); unlock(); petals(20); };
 $('#notYou').onclick = function () { GUEST = null; STAY = null; save('ad_guest', 'null'); openGate(); window.scrollTo(0, 0); };
 
 /* ---- render ---- */
@@ -632,7 +633,7 @@ function readB64(f) { return new Promise(function (res, rej) { var r = new FileR
 function shrink(f) { if (!/^image\/(jpeg|png|webp)$/.test(f.type) || f.size < 900e3) return Promise.resolve(f);
   return new Promise(function (res) { var im = new Image(); im.onload = function () { var k = Math.min(1, 1800 / Math.max(im.width, im.height)), c = document.createElement('canvas'); c.width = im.width * k; c.height = im.height * k; c.getContext('2d').drawImage(im, 0, 0, c.width, c.height); c.toBlob(function (b) { res(new File([b], f.name.replace(/\.\w+$/, '') + '.jpg', { type: 'image/jpeg' })); }, 'image/jpeg', .85); }; im.onerror = function () { res(f); }; im.src = URL.createObjectURL(f); }); }
 $('#rsvpGo').onclick = function () {
-  if (!GUEST) return openGate();
+  if (!GUEST) { AFTER_GATE = this; return openGate(); }
   var mems = [].map.call(document.querySelectorAll('#members .mem'), function (m) { return { name: m.querySelector('.mn').value.trim(), files: [].slice.call(m.querySelector('.mfile').files) }; });
   var err = $('#rsvpErr'); err.textContent = '';
   if (mems.some(function (m) { return !m.name; })) return err.textContent = t('eNames');
@@ -647,11 +648,11 @@ $('#rsvpGo').onclick = function () {
     .then(function () { b.disabled = false; b.textContent = t('sendRsvp'); setTimeout(function () { pg.style.display = 'none'; }, 800); }); };
 $('#rsAgain').onclick = function () { $('#rsvpOk').style.display = 'none'; $('#rsvpForm').style.display = ''; };
 
-$('#travelGo').onclick = function () { if (!GUEST) return openGate(); var b = this; b.disabled = true; $('#travelErr').textContent = '';
+$('#travelGo').onclick = function () { if (!GUEST) { AFTER_GATE = this; return openGate(); } var b = this; b.disabled = true; $('#travelErr').textContent = '';
   api('submitTravel', GUEST, { date: $('#tDate').value, time: $('#tTime').value, mode: ($('input[name=tm]:checked') || {}).value, notes: $('#tNotes').value })
     .then(function () { $('#travelForm').style.display = 'none'; $('#travelOk').style.display = 'block'; petals(16); }).catch(function (e) { $('#travelErr').textContent = e; }).then(function () { b.disabled = false; }); };
 
-$('#wishGo').onclick = function () { if (!GUEST) return openGate(); var tx = $('#wsText').value.trim(), f = $('#wsVideo').files[0], er = $('#wishErr'); er.textContent = '';
+$('#wishGo').onclick = function () { if (!GUEST) { AFTER_GATE = this; return openGate(); } var tx = $('#wsText').value.trim(), f = $('#wsVideo').files[0], er = $('#wishErr'); er.textContent = '';
   if (!tx && !f) return er.textContent = t('wsNeed'); if (f && f.size > 25 * 1024 * 1024) return er.textContent = t('wsBig');
   var b = this; b.disabled = true; b.textContent = f ? t('uploading') : t('saving');
   (f ? readB64(f) : Promise.resolve(null)).then(function (v) { return api('postWish', GUEST, tx, v); })
