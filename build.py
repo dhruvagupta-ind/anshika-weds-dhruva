@@ -23,5 +23,5 @@ head=f'''<meta charset="utf-8">
 s=re.sub(r'<title>.*?</title>\s*','',s,flags=re.S)
 s=re.sub(r'<meta charset="[^"]*">\s*','',s)
 s=s.replace('<head>','<head>\n'+head,1)
-open('docs/index.html','w').write(s)
+open('docs/site.html','w').write(s)
 print('built',len(s))
